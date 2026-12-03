@@ -105,16 +105,16 @@
     <!-- แถบนำทางหลัก (Navigation Bar ครบ 7 หน้า) -->
     <header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2 sm:py-3 gap-1.5 sm:gap-3">
+            <div class="flex flex-col 2xl:flex-row 2xl:items-center 2xl:justify-between py-2 sm:py-3 gap-1.5 sm:gap-3">
                 <!-- โลโก้และชื่อเว็บไซต์ -->
-                <div class="flex items-center justify-between">
-                    <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+                <div class="flex items-center justify-between shrink-0">
+                    <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left shrink-0 focus:outline-none group">
                         <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
                             <i class="fa-solid fa-scale-balanced text-lg"></i>
                         </div>
                         <div>
-                            <span class="font-bold text-base sm:text-lg text-slate-900 block leading-tight">AI Rights Check</span>
-                            <span class="hidden sm:block text-xs text-slate-500">ผลงานที่สร้างจาก AI มีลิขสิทธิ์ไหม?</span>
+                            <span class="font-bold text-base sm:text-lg text-slate-900 block leading-tight whitespace-nowrap">AI Rights Check</span>
+                            <span class="hidden sm:block text-xs text-slate-500 whitespace-nowrap">ผลงานที่สร้างจาก AI มีลิขสิทธิ์ไหม?</span>
                         </div>
                     </button>
                     <!-- ตัวบอกหน้าปัจจุบันบนมือถือ -->
@@ -124,7 +124,7 @@
                 </div>
 
                 <!-- เมนูนำทาง 7 หน้า (เลื่อนแนวนอนได้บนมือถือ) -->
-                <nav id="main-nav" class="nav-scroll -mx-4 sm:-mx-6 lg:mx-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0" aria-label="เมนูหลัก 7 หน้า">
+                <nav id="main-nav" class="nav-scroll -mx-4 sm:-mx-6 lg:mx-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0 lg:flex-wrap lg:overflow-visible 2xl:justify-end" aria-label="เมนูหลัก 7 หน้า">
                     <button onclick="navigateTo('home')" data-nav="home" class="nav-btn tab-active px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-house text-xs"></i> 1. หน้าแรก
                     </button>
