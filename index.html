@@ -1203,11 +1203,17 @@
 
         async function api(action, data = {}) {
             if (API_URL.startsWith('PASTE')) return { ok: false, msg: 'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html' };
+            if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL))
+                return { ok: false, msg: 'API_URL ไม่ถูกต้อง ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้ายด้วย /exec' };
+            let r;
             try {
                 // ไม่ตั้ง Content-Type เพื่อให้เป็น text/plain (Apps Script ไม่รองรับ preflight)
-                const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, ...data }) });
-                return await r.json();
-            } catch (e) { return { ok: false, msg: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง' }; }
+                r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, ...data }) });
+            } catch (e) {
+                return { ok: false, msg: 'เชื่อมต่อ API ไม่ได้ (มักเกิดจากตั้งสิทธิ์ Deploy ไม่ใช่ "ทุกคน" หรือ URL ผิด) หรืออินเทอร์เน็ตมีปัญหา' };
+            }
+            try { return await r.json(); }
+            catch (e) { return { ok: false, msg: 'API ตอบกลับผิดรูปแบบ (โค้ดใน Apps Script อาจยังไม่ได้ Deploy เวอร์ชันล่าสุด)' }; }
         }
 
         async function authSubmit() {
