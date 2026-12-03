@@ -146,7 +146,9 @@
                     <button onclick="navigateTo('references')" data-nav="references" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-book-bookmark text-xs"></i> 7. อ้างอิงและผู้จัดทำ
                     </button>
-                <button id="logout-btn" onclick="logout()" class="hidden shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap text-rose-600 hover:bg-rose-50 items-center gap-1.5">
+                <span id="user-chip" class="hidden shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 text-sm font-medium whitespace-nowrap"></span>
+                    <button id="dash-btn" onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn hidden shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap text-slate-600 hover:bg-slate-100 items-center gap-1.5"><i class="fa-solid fa-chart-simple text-xs"></i> <span id="dash-label">แดชบอร์ด</span></button>
+                    <button id="logout-btn" onclick="logout()" class="hidden shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap text-rose-600 hover:bg-rose-50 items-center gap-1.5">
                         <i class="fa-solid fa-right-from-bracket text-xs"></i> ออกจากระบบ
                     </button>
                 </nav>
@@ -880,8 +882,19 @@
             </div>
         </section>
 
+                <!-- หน้าแดชบอร์ด (แยกตามบทบาท) -->
+        <section id="page-dashboard" class="page-section hidden fade-in space-y-5">
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                    <h1 id="dash-title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h1>
+                    <button onclick="loadDashboard()" class="shrink-0 px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-rotate-right"></i> รีเฟรช</button>
+                </div>
+                <div id="dash-body" class="space-y-4"></div>
+            </div>
+        </section>
+
         <!-- ปุ่มเปลี่ยนหน้าก่อนหน้า / ถัดไป ด้านล่างเนื้อหา -->
-        <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+        <div id="pager" class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
             <span id="footer-page-indicator" class="order-first sm:order-none w-full sm:w-auto text-center text-xs sm:text-sm text-slate-500 font-medium">
                 หน้า 1 จาก 7 : หน้าแรก (Home)
             </span>
@@ -918,7 +931,7 @@
         let currentPageIndex = 0;
 
         // ฟังก์ชันสลับหน้าเว็บไซต์
-        function navigateTo(pageId) {
+        function navigateToBase(pageId) {
             const index = pages.findIndex(p => p.id === pageId);
             if (index === -1) return;
             currentPageIndex = index;
@@ -1151,6 +1164,7 @@
                     </div>
                 `;
             }
+            saveScore(score);
             resultBanner.style.scrollMarginTop = '9rem';
             resultBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -1168,10 +1182,10 @@
         const TK = 'arc_token';
         let mode = 'login', pendingEmail = '';
         const $ = id => document.getElementById(id);
-        const ALL = ['a-email', 'a-code', 'a-pw', 'a-pw2'];
+        const ALL = ['a-email', 'a-code', 'a-pw', 'a-pw2', 'a-role'];
         const MODES = {
             login:  { t: 'เข้าสู่ระบบ', s: 'ใช้อีเมลและรหัสผ่านของคุณ', b: 'เข้าสู่ระบบ', f: ['a-email', 'a-pw'], l1: ['signup', 'สมัครสมาชิก'], l2: ['forgot', 'ลืมรหัสผ่าน?'] },
-            signup: { t: 'สมัครสมาชิก', s: 'กรอกอีเมล ระบบจะส่งรหัสยืนยัน 6 หลักให้ แล้วคุณตั้งรหัสผ่านได้ทันที', b: 'ส่งรหัสยืนยันทางอีเมล', f: ['a-email'], l1: ['login', 'มีบัญชีแล้ว? เข้าสู่ระบบ'] },
+            signup: { t: 'สมัครสมาชิก', s: 'กรอกอีเมล ระบบจะส่งรหัสยืนยัน 6 หลักให้ แล้วคุณตั้งรหัสผ่านได้ทันที', b: 'ส่งรหัสยืนยันทางอีเมล', f: ['a-email', 'a-role'], l1: ['login', 'มีบัญชีแล้ว? เข้าสู่ระบบ'] },
             forgot: { t: 'รีเซ็ตรหัสผ่าน', s: 'กรอกอีเมลที่สมัครไว้ ระบบจะส่งรหัสยืนยันให้', b: 'ส่งรหัสยืนยันทางอีเมล', f: ['a-email'], l1: ['login', 'กลับไปเข้าสู่ระบบ'] },
             verify: { t: 'ตั้งรหัสผ่าน', s: '', b: 'ยืนยันและบันทึกรหัสผ่าน', f: ['a-code', 'a-pw', 'a-pw2'], l1: ['login', 'ยกเลิก'] }
         };
@@ -1185,6 +1199,7 @@
             $('auth-title').textContent = c.t; $('auth-sub').textContent = c.s; $('a-submit').textContent = c.b;
             $('auth-msg').className = 'hidden';
             ALL.forEach(id => $(id).classList.toggle('hidden', !c.f.includes(id)));
+            onRole();
             $('a-showpw').classList.toggle('hidden', !c.f.includes('a-pw'));
             $('a-pw').autocomplete = m === 'login' ? 'current-password' : 'new-password';
             $('a-pw').placeholder = m === 'login' ? 'รหัสผ่าน' : 'ตั้งรหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)';
@@ -1192,7 +1207,7 @@
                 const b = $(id); b.classList.toggle('hidden', !l);
                 if (l) { b.textContent = l[1]; b.onclick = () => setMode(l[0]); }
             });
-            if (m !== 'verify') { $('a-pw').value = ''; $('a-pw2').value = ''; $('a-code').value = ''; }
+            if (m !== 'verify') { $('a-pw').value = ''; $('a-pw2').value = ''; $('a-code').value = ''; $('a-tkey').value = ''; }
         }
         function togglePw(on) { $('a-pw').type = on ? 'text' : 'password'; $('a-pw2').type = on ? 'text' : 'password'; }
         function openAuth() { $('auth').classList.remove('hidden'); $('auth').classList.add('flex'); document.body.style.overflow = 'hidden'; }
@@ -1219,6 +1234,7 @@
         async function authSubmit() {
             const email = mode === 'verify' ? pendingEmail : $('a-email').value.trim().toLowerCase();
             if (mode !== 'verify' && !email) return msg('กรุณากรอกอีเมล', false);
+            if (mode === 'signup' && getRole() === 'teacher' && !$('a-tkey').value.trim()) return msg('กรุณากรอกรหัสอาจารย์', false);
             if (mode === 'login' && !$('a-pw').value) return msg('กรุณากรอกรหัสผ่าน', false);
             if (mode === 'verify') {
                 if (!/^\d{6}$/.test($('a-code').value.trim())) return msg('กรุณากรอกรหัสยืนยัน 6 หลัก', false);
@@ -1231,7 +1247,7 @@
             try {
                 if (mode === 'login') r = await api('login', { email, password: $('a-pw').value });
                 else if (mode === 'verify') r = await api('set_password', { email, code: $('a-code').value.trim(), password: $('a-pw').value });
-                else r = await api('request_code', { email, purpose: mode === 'forgot' ? 'reset' : 'signup' });
+                else r = await api('request_code', mode === 'signup' ? { email, purpose: 'signup', role: getRole(), teacherKey: $('a-tkey').value.trim() } : { email, purpose: 'reset' });
             } finally { btn.disabled = false; btn.textContent = label; }
             if (!r.ok) return msg(r.msg || 'ไม่สำเร็จ ลองใหม่อีกครั้ง', false);
             if (mode === 'signup' || mode === 'forgot') {
@@ -1239,11 +1255,11 @@
                 $('auth-sub').textContent = 'ส่งรหัสไปที่ ' + email + ' แล้ว กรอกรหัสและตั้งรหัสผ่านใหม่';
                 return msg(r.msg, true);
             }
-            setToken(r.token); setMode('login'); closeAuth(); showLogout(true);
+            setToken(r.token); setMode('login'); closeAuth(); applyUser(r);
         }
 
         async function logout() {
-            const t = getToken(); setToken(null); showLogout(false);
+            const t = getToken(); setToken(null); applyUser(null); navigateTo('home');
             if (t) api('logout', { token: t });
             setMode('login'); openAuth();
         }
@@ -1253,9 +1269,79 @@
             const t = getToken();
             if (t) {
                 const r = await api('session', { token: t });
-                if (r.ok) { closeAuth(); showLogout(true); return; }
+                if (r.ok) { closeAuth(); applyUser(r); return; }
                 setToken(null);
             }
+        }
+
+        // ===== บทบาทผู้ใช้: นักศึกษา / อาจารย์ =====
+        let currentUser = null;
+        const ROLE_TH = { student: 'นักศึกษา', teacher: 'อาจารย์' };
+        const vis = (id, on) => { $(id).classList.toggle('hidden', !on); $(id).classList.toggle('inline-flex', on); };
+        const getRole = () => (document.querySelector('input[name="role"]:checked') || {}).value || 'student';
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const fmtT = t => new Date(Number(t)).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+        function onRole() { $('a-tkey').classList.toggle('hidden', !(mode === 'signup' && getRole() === 'teacher')); }
+
+        function applyUser(r) {
+            currentUser = r && r.ok ? { email: r.email, role: r.role === 'teacher' ? 'teacher' : 'student' } : null;
+            ['user-chip', 'dash-btn', 'logout-btn'].forEach(id => vis(id, !!currentUser));
+            if (!currentUser) return;
+            const t = currentUser.role === 'teacher';
+            $('user-chip').innerHTML = '<i class="fa-solid ' + (t ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i> ' + ROLE_TH[currentUser.role];
+            $('user-chip').title = currentUser.email;
+            $('dash-label').textContent = t ? 'แดชบอร์ดอาจารย์' : 'ผลของฉัน';
+        }
+
+        const statCard = (a, b) => '<div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><div class="text-xs text-slate-500">' + a + '</div><div class="text-lg font-bold text-slate-900">' + b + '</div></div>';
+
+        function studentHtml(rows) {
+            if (!rows.length) return '<p class="text-sm text-slate-600">ยังไม่มีผลแบบทดสอบ <button onclick="navigateTo(\'quiz\')" class="text-blue-600 font-medium underline">ไปทำแบบทดสอบ</button></p>';
+            const best = Math.max(...rows.map(x => x.score));
+            return '<div class="grid grid-cols-3 gap-3 text-center">' + statCard('ทำแล้ว', rows.length + ' ครั้ง') + statCard('ดีที่สุด', best + '/' + rows[0].total) + statCard('ล่าสุด', rows[0].score + '/' + rows[0].total) + '</div>' +
+                '<ul class="divide-y divide-slate-200 text-sm">' + rows.map(x => '<li class="flex justify-between gap-3 py-2.5"><span class="text-slate-600">' + fmtT(x.t) + '</span><strong>' + x.score + '/' + x.total + '</strong></li>').join('') + '</ul>';
+        }
+
+        function teacherHtml(list) {
+            if (!list.length) return '<p class="text-sm text-slate-600">ยังไม่มีนักศึกษาลงทะเบียน</p>';
+            const done = list.filter(s => s.attempts > 0);
+            const avg = done.length ? Math.round(done.reduce((a, s) => a + s.best.score / s.best.total, 0) / done.length * 100) + '%' : '-';
+            const rows = list.map(s => '<tr><td data-label="อีเมล" class="p-3 break-all">' + esc(s.email) + '</td><td data-label="ครั้งที่ทำ" class="p-3">' + s.attempts + '</td><td data-label="คะแนนดีที่สุด" class="p-3">' + (s.best ? s.best.score + '/' + s.best.total : '-') + '</td><td data-label="ล่าสุด" class="p-3">' + (s.last ? s.last.score + '/' + s.last.total + ' (' + fmtT(s.t) + ')' : 'ยังไม่ทำ') + '</td></tr>').join('');
+            return '<div class="grid grid-cols-3 gap-3 text-center">' + statCard('นักศึกษา', list.length + ' คน') + statCard('ทำแล้ว', done.length + ' คน') + statCard('ดีที่สุดเฉลี่ย', avg) + '</div>' +
+                '<div class="overflow-x-auto rounded-2xl border border-slate-200"><table class="rtable w-full text-left text-sm border-collapse"><thead><tr class="bg-slate-100 text-slate-800"><th class="p-3">อีเมล</th><th class="p-3">ครั้งที่ทำ</th><th class="p-3">คะแนนดีที่สุด</th><th class="p-3">ล่าสุด</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white">' + rows + '</tbody></table></div>';
+        }
+
+        async function loadDashboard() {
+            if (!currentUser) return;
+            const t = currentUser.role === 'teacher', box = $('dash-body');
+            $('dash-title').textContent = t ? 'แดชบอร์ดอาจารย์: ผลแบบทดสอบของนักศึกษา' : 'ผลแบบทดสอบของฉัน';
+            box.innerHTML = '<p class="text-sm text-slate-500">กำลังโหลด...</p>';
+            const r = await api(t ? 'all_scores' : 'my_scores', { token: getToken() });
+            box.innerHTML = !r.ok ? '<p class="text-sm text-rose-600">' + esc(r.msg || 'โหลดข้อมูลไม่สำเร็จ') + '</p>' : (t ? teacherHtml(r.students) : studentHtml(r.scores));
+        }
+
+        async function saveScore(score) {
+            const b = $('quiz-result-banner');
+            if (!currentUser) return;
+            if (currentUser.role !== 'student') { b.insertAdjacentHTML('beforeend', '<p class="text-xs mt-3 text-slate-600">บัญชีอาจารย์ไม่บันทึกคะแนน</p>'); return; }
+            const r = await api('save_score', { token: getToken(), score, total: quizData.length });
+            b.insertAdjacentHTML('beforeend', '<p class="text-xs mt-3 ' + (r.ok ? 'text-emerald-800' : 'text-rose-700') + '">' + (r.ok ? 'บันทึกคะแนนของคุณแล้ว' : esc(r.msg || 'บันทึกคะแนนไม่สำเร็จ')) + '</p>');
+        }
+
+        function navigateTo(pageId) {
+            const pager = $('pager');
+            if (pageId !== 'dashboard') { pager.classList.remove('hidden'); return navigateToBase(pageId); }
+            if (!currentUser) return;
+            document.querySelectorAll('.page-section').forEach(x => x.classList.add('hidden'));
+            $('page-dashboard').classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const on = btn.dataset.nav === 'dashboard';
+                btn.classList.toggle('tab-active', on); btn.classList.toggle('text-slate-600', !on); btn.classList.toggle('hover:bg-slate-100', !on);
+            });
+            $('mobile-page-badge').textContent = 'แดชบอร์ด';
+            pager.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            loadDashboard();
         }
 
         // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
@@ -1277,6 +1363,11 @@
             <div id="auth-msg" class="hidden"></div>
             <div class="space-y-3">
                 <input id="a-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="อีเมล" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div id="a-role" class="hidden grid grid-cols-2 gap-2">
+                    <label class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-3 cursor-pointer text-base has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50"><input type="radio" name="role" value="student" checked onchange="onRole()" class="w-5 h-5"> นักศึกษา</label>
+                    <label class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-3 cursor-pointer text-base has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50"><input type="radio" name="role" value="teacher" onchange="onRole()" class="w-5 h-5"> อาจารย์</label>
+                </div>
+                <input id="a-tkey" type="password" autocomplete="off" placeholder="รหัสอาจารย์ (ขอจากผู้ดูแลระบบ)" class="hidden w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <input id="a-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="รหัสยืนยัน 6 หลักจากอีเมล" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 tracking-widest">
                 <input id="a-pw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <input id="a-pw2" type="password" autocomplete="new-password" placeholder="ยืนยันรหัสผ่านใหม่อีกครั้ง" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
