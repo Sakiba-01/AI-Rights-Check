@@ -19,8 +19,8 @@
             scroll-behavior: smooth;
         }
         .tab-active {
-            background-color: #2563eb;
-            color: #ffffff;
+            background-color: #2563eb !important;
+            color: #ffffff !important;
             box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.25);
         }
         .fade-in {
@@ -30,14 +30,8 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* ปรับแต่ง Scrollbar ของแถบเมนูแนวนอนบนมือถือ */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         body {
@@ -47,31 +41,110 @@
             min-height: 100dvh;
             overflow-x: hidden;
             overflow-wrap: break-word;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
         img, svg, video { max-width: 100%; height: auto; }
         header.site-header { padding-top: env(safe-area-inset-top, 0px); }
         footer.site-footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 
-        /* เมนูแนวนอน: ไล่เฉดขอบให้รู้ว่าเลื่อนต่อได้ */
+        /* เมนูแนวนอน: เลื่อนลื่นและไม่บังตัวอักษรขอบซ้ายขวา */
         .nav-scroll {
             -webkit-overflow-scrolling: touch;
             scroll-snap-type: x proximity;
-            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
-            mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
-            padding-left: 8px; padding-right: 20px;
         }
         .nav-scroll .nav-btn { scroll-snap-align: center; }
-        @media (min-width: 1024px) {
-            .nav-scroll { -webkit-mask-image: none; mask-image: none; padding-left: 0; padding-right: 0; }
+
+        /* =========================================================
+           ระบบธีมมืด (Dark Mode Theme Overrides)
+           ========================================================= */
+        html.dark body {
+            background-color: #0b1120 !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark header.site-header,
+        html.dark footer.site-footer {
+            background-color: rgba(15, 23, 42, 0.94) !important;
+            border-color: #1e293b !important;
+        }
+        html.dark .bg-white {
+            background-color: #131c31 !important;
+            border-color: #1e293b !important;
+        }
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-50\/50,
+        html.dark .bg-slate-50\/60,
+        html.dark .bg-slate-50\/70 {
+            background-color: #1a253c !important;
+            border-color: #26344f !important;
+        }
+        html.dark .bg-slate-100 {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark .text-slate-900 { color: #f8fafc !important; }
+        html.dark .text-slate-800 { color: #e2e8f0 !important; }
+        html.dark .text-slate-700 { color: #cbd5e1 !important; }
+        html.dark .text-slate-600 { color: #94a3b8 !important; }
+        html.dark .text-slate-500 { color: #94a3b8 !important; }
+        html.dark .border-slate-100,
+        html.dark .border-slate-200,
+        html.dark .border-slate-300 {
+            border-color: #27354f !important;
+        }
+        html.dark .hover\:bg-slate-100:hover,
+        html.dark .hover\:bg-slate-50:hover {
+            background-color: #1e293b !important;
+        }
+        /* ปรับสีการ์ดเนื้อหาโทนอ่อนในโหมดมืดให้อ่านสบายตา */
+        html.dark .bg-rose-50\/70, html.dark .bg-rose-50\/40, html.dark .bg-rose-50 {
+            background-color: rgba(136, 19, 55, 0.22) !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+        html.dark .text-rose-950, html.dark .text-rose-900, html.dark .text-rose-800 { color: #fda4af !important; }
+        html.dark .bg-emerald-50\/70, html.dark .bg-emerald-50\/50, html.dark .bg-emerald-50 {
+            background-color: rgba(6, 78, 59, 0.25) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        html.dark .text-emerald-950, html.dark .text-emerald-900, html.dark .text-emerald-800 { color: #6ee7b7 !important; }
+        html.dark .bg-amber-50, html.dark .bg-amber-50\/70 {
+            background-color: rgba(120, 53, 15, 0.25) !important;
+            border-color: rgba(245, 158, 11, 0.35) !important;
+        }
+        html.dark .text-amber-950, html.dark .text-amber-900 { color: #fcd34d !important; }
+        html.dark .bg-blue-50, html.dark .bg-blue-50\/40 {
+            background-color: rgba(30, 58, 138, 0.28) !important;
+            border-color: rgba(59, 130, 246, 0.35) !important;
+        }
+        html.dark .text-blue-800, html.dark .text-blue-700 { color: #93c5fd !important; }
+        html.dark .bg-purple-50\/60, html.dark .bg-purple-50\/40 {
+            background-color: rgba(88, 28, 135, 0.25) !important;
+            border-color: rgba(168, 85, 247, 0.35) !important;
+        }
+        html.dark .text-purple-800 { color: #d8b4fe !important; }
+        html.dark .bg-indigo-50\/60 {
+            background-color: rgba(49, 46, 129, 0.28) !important;
+            border-color: rgba(99, 102, 241, 0.35) !important;
+        }
+        html.dark .bg-teal-50, html.dark .bg-teal-50\/40 {
+            background-color: rgba(19, 78, 74, 0.28) !important;
+            border-color: rgba(20, 184, 166, 0.35) !important;
+        }
+        html.dark .text-teal-800 { color: #5eead4 !important; }
+        html.dark input, html.dark select, html.dark textarea {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #1e293b !important;
         }
 
         /* ปุ่มและช่องเลือกให้กดง่าย (อย่างน้อย 44px) */
         @media (max-width: 639px) {
-            .nav-btn { min-height: 44px; }
+            .nav-btn { min-height: 40px; }
             main button, main a.btn-touch { min-height: 44px; }
             input[type="radio"], input[type="checkbox"] { width: 1.25rem !important; height: 1.25rem !important; flex-shrink: 0; }
             label.flex { padding-top: .85rem; padding-bottom: .85rem; }
-            .prose-sm-mobile { font-size: .95rem; line-height: 1.75; }
             main p, main li, main td { line-height: 1.7; }
             .text-xs { font-size: .8rem; line-height: 1.5; }
         }
@@ -102,64 +175,88 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col">
 
-    <!-- แถบแจ้งเตือนแบบ Toast (แทน alert() เพื่อให้ทำงานได้สมบูรณ์และสวยงาม) -->
-    <div id="toast-notification" class="fixed bottom-5 right-5 z-[110] hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl items-center gap-3 fade-in">
+    <!-- แถบแจ้งเตือนแบบ Toast -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-[110] hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl items-center gap-3 fade-in border border-slate-700">
         <span id="toast-icon" class="text-lg">✅</span>
         <span id="toast-message" class="text-sm font-medium">ดำเนินการสำเร็จ</span>
     </div>
 
-    <!-- แถบนำทางหลัก (Navigation Bar ครบ 7 หน้า + ปุ่มเครื่องมือ) -->
+    <!-- =================================================================== -->
+    <!-- ส่วนหัวเว็บไซต์: จัดระเบียบ 2 แถวแยกส่วนควบคุมระบบ กับเมนูบทเรียน 7 หน้า -->
+    <!-- =================================================================== -->
     <header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col 2xl:flex-row 2xl:items-center 2xl:justify-between py-2 sm:py-3 gap-1.5 sm:gap-3">
+            <!-- แถวที่ 1: โลโก้ + เครื่องมือ AI + สลับธีม สว่าง/มืด + สถานะผู้ใช้ & แดชบอร์ด -->
+            <div class="flex items-center justify-between py-2.5 sm:py-3 gap-2">
                 <!-- โลโก้และชื่อเว็บไซต์ -->
-                <div class="flex items-center justify-between shrink-0">
-                    <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left shrink-0 focus:outline-none group">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                            <i class="fa-solid fa-scale-balanced text-lg"></i>
-                        </div>
-                        <div>
-                            <span class="font-bold text-base sm:text-lg text-slate-900 block leading-tight whitespace-nowrap">AI Rights Check</span>
-                            <span class="hidden sm:block text-xs text-slate-500 whitespace-nowrap">ผลงานที่สร้างจาก AI มีลิขสิทธิ์ไหม?</span>
-                        </div>
-                    </button>
-                    <!-- ตัวบอกหน้าปัจจุบันบนมือถือ -->
-                    <span id="mobile-page-badge" class="lg:hidden shrink-0 text-xs font-medium bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200">
-                        หน้า 1 / 7
-                    </span>
-                </div>
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-left shrink-0 focus:outline-none group min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-scale-balanced text-base sm:text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="font-bold text-base sm:text-lg text-slate-900 block leading-tight truncate">AI Rights Check</span>
+                        <span class="hidden md:block text-xs text-slate-500 truncate">ผลงานที่สร้างจาก AI มีลิขสิทธิ์ไหม?</span>
+                    </div>
+                </button>
 
-                <!-- เมนูนำทาง 7 หน้า + เครื่องมือตรวจสอบ -->
-                <nav id="main-nav" class="nav-scroll -mx-4 sm:-mx-6 lg:mx-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0 lg:flex-wrap lg:overflow-visible 2xl:justify-end" aria-label="เมนูหลัก">
-                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn tab-active px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                <!-- แถบเครื่องมือด้านขวา (ไม่ปะปนกับเมนู 7 หน้า) -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- ตัวบอกหน้าปัจจุบันบนมือถือ -->
+                    <span id="mobile-page-badge" class="lg:hidden text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-xl border border-slate-200 whitespace-nowrap">
+                        1 / 7
+                    </span>
+
+                    <!-- ปุ่มทางลัดไปที่เครื่องมือ AI -->
+                    <button onclick="goToTools()" title="เครื่องมือตรวจสอบสิทธิ์และเครดิต AI" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        <span class="hidden sm:inline">เครื่องมือ AI</span>
+                    </button>
+
+                    <!-- ปุ่มสลับธีม สว่าง / มืด -->
+                    <button id="theme-toggle-btn" onclick="toggleTheme()" title="สลับธีม สว่าง/มืด" aria-label="สลับธีม สว่าง/มืด" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center gap-1.5">
+                        <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
+                        <span id="theme-label" class="hidden md:inline">ธีมมืด</span>
+                    </button>
+
+                    <!-- ชิปแสดงบทบาทผู้ใช้ (นักศึกษา / อาจารย์) -->
+                    <span id="user-chip" class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs sm:text-sm font-medium whitespace-nowrap"></span>
+
+                    <!-- ปุ่มแดชบอร์ด / จัดการบทเรียนและข้อสอบ -->
+                    <button id="dash-btn" onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn hidden px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-sliders text-xs"></i> <span id="dash-label">แดชบอร์ด</span>
+                    </button>
+
+                    <!-- ปุ่มออกจากระบบ -->
+                    <button id="logout-btn" onclick="logout()" title="ออกจากระบบ" class="hidden px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                        <span class="hidden md:inline">ออกจากระบบ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถวที่ 2: เมนูนำทาง 7 หน้าหลัก (จัดวางสมดุล ไม่ล้นขอบจอ) -->
+            <div class="border-t border-slate-100 py-1.5 sm:py-2">
+                <nav id="main-nav" class="nav-scroll flex items-center lg:justify-between gap-1.5 overflow-x-auto no-scrollbar" aria-label="เมนูหลัก 7 หน้า">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn tab-active px-3 sm:px-3.5 py-2 shrink-0 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-house text-xs"></i> 1. หน้าแรก
                     </button>
-                    <button onclick="navigateTo('law')" data-nav="law" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <button onclick="navigateTo('law')" data-nav="law" class="nav-btn text-slate-600 hover:bg-slate-100 px-3 sm:px-3.5 py-2 shrink-0 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-gavel text-xs"></i> 2. กฎหมายดิจิทัล
                     </button>
-                    <button onclick="navigateTo('ethics')" data-nav="ethics" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <button onclick="navigateTo('ethics')" data-nav="ethics" class="nav-btn text-slate-600 hover:bg-slate-100 px-3 sm:px-3.5 py-2 shrink-0 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-hand-holding-heart text-xs"></i> 3. จริยธรรมดิจิทัล
                     </button>
-                    <button onclick="navigateTo('security')" data-nav="security" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <button onclick="navigateTo('security')" data-nav="security" class="nav-btn text-slate-600 hover:bg-slate-100 px-3 sm:px-3.5 py-2 shrink-0 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-shield-halved text-xs"></i> 4. ความปลอดภัยดิจิทัล
                     </button>
-                    <button onclick="navigateTo('casestudy')" data-nav="casestudy" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <button onclick="navigateTo('casestudy')" data-nav="casestudy" class="nav-btn text-slate-600 hover:bg-slate-100 px-3 sm:px-3.5 py-2 shrink-0 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-magnifying-glass-chart text-xs"></i> 5. กรณีศึกษา
                     </button>
-                    <button onclick="navigateTo('quiz')" data-nav="quiz" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <button onclick="navigateTo('quiz')" data-nav="quiz" class="nav-btn text-slate-600 hover:bg-slate-100 px-3 sm:px-3.5 py-2 shrink-0 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-list-check text-xs"></i> 6. แบบทดสอบ
                     </button>
-                    <button onclick="navigateTo('references')" data-nav="references" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 shrink-0 rounded-xl text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                    <button onclick="navigateTo('references')" data-nav="references" class="nav-btn text-slate-600 hover:bg-slate-100 px-3 sm:px-3.5 py-2 shrink-0 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-book-bookmark text-xs"></i> 7. อ้างอิงและผู้จัดทำ
-                    </button>
-                    <!-- ปุ่มทางลัดไปที่เครื่องมือตรวจสอบสิทธิ์ & สร้างเครดิต -->
-                    <button onclick="goToTools()" class="shrink-0 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> เครื่องมือ AI
-                    </button>
-                    <span id="user-chip" class="hidden shrink-0 items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 text-sm font-medium whitespace-nowrap"></span>
-                    <button id="dash-btn" onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn hidden shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap text-slate-600 hover:bg-slate-100 items-center gap-1.5"><i class="fa-solid fa-chart-simple text-xs"></i> <span id="dash-label">แดชบอร์ด</span></button>
-                    <button id="logout-btn" onclick="logout()" class="hidden shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap text-rose-600 hover:bg-rose-50 items-center gap-1.5">
-                        <i class="fa-solid fa-right-from-bracket text-xs"></i> ออกจากระบบ
                     </button>
                 </nav>
             </div>
@@ -194,19 +291,18 @@
                         </button>
                     </div>
                 </div>
-                <!-- กราฟิกตกแต่งด้านหลัง -->
                 <div class="hidden lg:flex absolute right-8 bottom-8 opacity-15 text-9xl text-blue-300 pointer-events-none">
                     <i class="fa-solid fa-robot"></i>
                 </div>
             </div>
 
-            <!-- แถบแสดงสถานะความคืบหน้าการเรียนรู้ที่บันทึกในเบราว์เซอร์ (LocalStorage) -->
+            <!-- แถบแสดงสถานะความคืบหน้าการเรียนรู้ -->
             <div class="bg-white rounded-2xl p-4 sm:px-6 sm:py-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
                     <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-bookmark"></i></span>
                     <span>ความคืบหน้าการเรียนรู้ของคุณ:</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
                     <span id="local-modules-badge" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-medium border border-blue-200">
                         บทเรียนที่อ่านแล้ว: 0 / 3 มิติ
                     </span>
@@ -216,18 +312,13 @@
                 </div>
             </div>
 
-            <!-- =================================================================== -->
-            <!-- ส่วนเครื่องมือโต้ตอบ: ตรวจสอบสิทธิ์ผลงาน AI & สร้างข้อความกำกับผลงาน -->
-            <!-- =================================================================== -->
-            <div id="ai-interactive-tools" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
-                <!-- กล่องที่ 1: เครื่องมือตรวจสอบสิทธิ์ผลงาน AI ของคุณ -->
+            <!-- เครื่องมือโต้ตอบ: ตรวจสอบสิทธิ์ผลงาน AI & สร้างข้อความกำกับผลงาน -->
+            <div id="ai-interactive-tools" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- กล่องที่ 1: เครื่องมือตรวจสอบสิทธิ์ผลงาน AI -->
                 <div id="rights-checker" class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
-                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg">
-                                🔍
-                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg">🔍</div>
                             <div>
                                 <h2 class="text-lg sm:text-xl font-bold text-slate-900">ตรวจสอบสิทธิ์ผลงาน AI ของคุณ</h2>
                                 <p class="text-xs text-slate-500">ประเมินสถานะลิขสิทธิ์และการนำไปใช้เชิงพาณิชย์เบื้องต้น</p>
@@ -242,7 +333,7 @@
                                 <select id="platform-tier" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                     <option value="paid_commercial">แพ็กเกจเสียเงิน (เช่น ChatGPT Plus, Midjourney Pro, Adobe Firefly)</option>
                                     <option value="free_noncommercial">แพ็กเกจฟรี ที่จำกัดสิทธิ์การค้า (เช่น Suno Free, Midjourney Free เดิม)</option>
-                                    <option value="free_commercial">แพ็กเกจฟรี ที่อนุญาตให้ใช้เชิงพาณิชย์ (เช่น Bing Image Creator - ใช้ส่วนตัว/ตรวจสอบเงื่อนไข)</option>
+                                    <option value="free_commercial">แพ็กเกจฟรี ที่อนุญาตให้ใช้เชิงพาณิชย์ (เช่น Bing Image Creator - ตรวจสอบเงื่อนไข)</option>
                                 </select>
                             </div>
 
@@ -273,7 +364,6 @@
                         <button onclick="checkAIRights()" class="w-full py-3.5 px-5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
                             <i class="fa-solid fa-scale-balanced"></i> ประเมินผลลัพธ์
                         </button>
-
                         <div id="result-box" class="mt-4 p-4 rounded-2xl border border-slate-200 hidden fade-in text-sm leading-relaxed"></div>
                     </div>
                 </div>
@@ -282,9 +372,7 @@
                 <div id="credit-generator" class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
-                            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-lg">
-                                🏷️
-                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-lg">🏷️</div>
                             <div>
                                 <h2 class="text-lg sm:text-xl font-bold text-slate-900">สร้างข้อความกำกับผลงาน AI (AI Credit)</h2>
                                 <p class="text-xs text-slate-500">สร้างคำชี้แจงความโปร่งใส (AI Disclosure) ทั้งภาษาไทยและอังกฤษ</p>
@@ -296,14 +384,14 @@
                                 <label for="ai-tool-name" class="block text-sm font-semibold text-slate-800 mb-1.5">
                                     ชื่อเครื่องมือ AI ที่ใช้:
                                 </label>
-                                <input type="text" id="ai-tool-name" placeholder="เช่น Midjourney, ChatGPT, Suno, Canva Magic Media" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-800">
+                                <input type="text" id="ai-tool-name" placeholder="เช่น Midjourney, ChatGPT, Suno, Canva Magic Media" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                             </div>
 
                             <div>
                                 <label for="ai-role" class="block text-sm font-semibold text-slate-800 mb-1.5">
                                     บทบาทของ AI ในผลงานนี้:
                                 </label>
-                                <select id="ai-role" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-800">
+                                <select id="ai-role" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                     <option value="full">สร้างภาพ/เสียงประกอบหลักทั้งหมด</option>
                                     <option value="assist">ใช้ช่วยร่างไอเดีย/ปรับแต่งร่วมกับฝีมือมนุษย์</option>
                                     <option value="text">ใช้ช่วยตรวจทานและเรียบเรียงข้อความ</option>
@@ -326,7 +414,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
 
             <!-- กล่องสรุปคำตอบสั้นๆ (TL;DR) -->
@@ -441,7 +528,7 @@
                             <i class="fa-solid fa-list-check"></i>
                         </div>
                         <h3 class="font-bold text-slate-900">แบบทดสอบวัดความเข้าใจ</h3>
-                        <p class="text-xs text-slate-600 mt-1">ทดสอบความรู้ 5 ข้อพร้อมตรวจคำตอบและเฉลยละเอียดทันที</p>
+                        <p class="text-xs text-slate-600 mt-1">ทำแบบทดสอบพร้อมตรวจคำตอบและเฉลยทันที</p>
                     </button>
                 </div>
             </div>
@@ -457,148 +544,154 @@
                         <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">มิติที่ 1 • Digital Law</span>
                         <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">กฎหมายดิจิทัล: ใครคือเจ้าของลิขสิทธิ์ผลงาน AI?</h1>
                     </div>
-                    <a href="https://www.ipthailand.go.th/images/3534/2565/Copyright/Copyright_Act2_TH.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium text-sm border border-blue-200 transition-colors self-stretch sm:self-start justify-center btn-touch">
-                        <i class="fa-solid fa-file-pdf"></i> อ่าน พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 (ต้นฉบับ)
-                    </a>
-                </div>
-
-                <!-- สรุปกฎหมายไทยและบทบัญญัติสำคัญ -->
-                <div class="space-y-4">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-landmark text-blue-600"></i> กฎหมายไทยที่เกี่ยวข้อง: พระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537
-                    </h2>
-                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-                        แม้ปัจจุบันประเทศไทยยังไม่มีบทบัญญัติเฉพาะเจาะจงสำหรับ AI และยังไม่มีคำพิพากษาศาลไทยวางบรรทัดฐานโดยตรง แต่ <strong>กรมทรัพย์สินทางปัญญา (DIP)</strong> ใช้หลักกฎหมายทั่วไปในการพิจารณา โดยยึดหลักสำคัญว่า <strong>"ผู้สร้างสรรค์งานอันมีลิขสิทธิ์ต้องเป็น 'มนุษย์' (Human Authorship) เท่านั้น"</strong>
-                    </p>
-
-                    <div class="grid md:grid-cols-2 gap-4 pt-2">
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                            <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 4 และ มาตรา 8 (นิยามผู้สร้างสรรค์)</span>
-                            <p class="text-sm text-slate-700">กำหนดให้ลิขสิทธิ์เกิดแก่ "ผู้ทำหรือผู้ก่อให้เกิดงานสร้างสรรค์" ซึ่งผูกโยงไว้กับมนุษย์หรือนิติบุคคล ปัจจุบันแบบฟอร์มแจ้งข้อมูลลิขสิทธิ์ของกรมทรัพย์สินทางปัญญาได้เพิ่มช่องให้ระบุว่ามีการใช้ Generative AI ร่วมด้วยหรือไม่ และต้องชี้แจงขอบเขตการใช้งานของ AI</p>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                            <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 6 วรรคสอง (ขอบเขตความคุ้มครอง)</span>
-                            <p class="text-sm text-slate-700">กฎหมายลิขสิทธิ์ไม่คุ้มครองความคิด ขั้นตอน หรือสไตล์/แนวทาง แต่คุ้มครองเฉพาะ "การแสดงออกซึ่งความคิด" (Expression) การพิมพ์ Prompt สั้นๆ จึงถือเป็นเพียงคำสั่งหรือไอเดีย</p>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                            <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 11 (งานดัดแปลง)</span>
-                            <p class="text-sm text-slate-700">หากนำงาน AI มาดัดแปลง วาดทับ ตัดต่อ หรือจัดองค์ประกอบเพิ่มเติมด้วยฝีมือมนุษย์จนเกิดความสร้างสรรค์ใหม่ จะได้รับความคุ้มครองเฉพาะส่วนที่มนุษย์สร้างขึ้นใหม่</p>
-                        </div>
-                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                            <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 27, 28 และ มาตรา 31 (การละเมิดลิขสิทธิ์)</span>
-                            <p class="text-sm text-slate-700">การใช้ AI ทำซ้ำ ดัดแปลง หรือเลียนแบบงานมีลิขสิทธิ์ของผู้อื่น (เช่น โคลนเสียงร้อง หรือเจนตัวละครดัง) โดยไม่ได้รับอนุญาต ถือเป็นการละเมิดลิขสิทธิ์ และผู้ที่นำงานละเมิดนั้นไปขายต่อทั้งที่รู้หรือควรรู้จะมีความผิดฐานละเมิดรองด้วย</p>
-                        </div>
+                    <div class="flex flex-wrap items-center gap-2 self-stretch sm:self-start">
+                        <button onclick="openLessonManager('law')" class="teacher-only hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm border border-amber-300 items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i> แก้ไข / เพิ่มเนื้อหาหน้านี้
+                        </button>
+                        <a href="https://www.ipthailand.go.th/images/3534/2565/Copyright/Copyright_Act2_TH.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium text-sm border border-blue-200 transition-colors justify-center btn-touch">
+                            <i class="fa-solid fa-file-pdf"></i> อ่าน พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 (ต้นฉบับ)
+                        </a>
                     </div>
                 </div>
 
-                <!-- ตัวอย่างการนำไปใช้ -->
-                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-6 space-y-2">
-                    <h3 class="font-bold text-amber-950 flex items-center gap-2 text-base sm:text-lg">
-                        <i class="fa-solid fa-lightbulb text-amber-600"></i> ตัวอย่างการนำหลักกฎหมายไปใช้จริง
-                    </h3>
-                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <strong>สถานการณ์:</strong> "บอส" พิมพ์คำสั่งสั้นๆ ว่า <em>"แมวส้มใส่ชุดนักบินอวกาศ สไตล์การ์ตูน"</em> ลงใน AI แล้วนำภาพที่ได้มาทำสติกเกอร์ขายทันที ต่อมามีร้านอื่นเซฟภาพแมวส้มนี้ไปพิมพ์เสื้อขายแข่ง<br>
-                        <strong>ผลทางกฎหมาย:</strong> ภาพแมวส้มนี้สร้างโดย AI 100% จึง <strong>ไม่มีลิขสิทธิ์ตาม มาตรา 4 และ มาตรา 8</strong> บอสสามารถนำไปขายได้ตามเงื่อนไขแพลตฟอร์ม แต่ไม่สามารถฟ้องร้องห้ามร้านอื่นก๊อปปี้ภาพนี้ไปใช้ต่อได้ แต่หากบอสนำภาพ AI มาวาดเส้นใหม่ ปรับสีหน้า และออกแบบพื้นหลังเพิ่มเองอย่างมีนัยสำคัญ บอสจึงจะได้ลิขสิทธิ์เฉพาะในส่วนที่วาดและออกแบบเพิ่มตาม <strong>มาตรา 11</strong>
-                    </p>
-                </div>
+                <!-- เนื้อหาหลักของหน้า (แก้ไขได้โดยอาจารย์) -->
+                <div id="lesson-body-law" class="space-y-6">
+                    <div class="space-y-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-landmark text-blue-600"></i> กฎหมายไทยที่เกี่ยวข้อง: พระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537
+                        </h2>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            แม้ปัจจุบันประเทศไทยยังไม่มีบทบัญญัติเฉพาะเจาะจงสำหรับ AI และยังไม่มีคำพิพากษาศาลไทยวางบรรทัดฐานโดยตรง แต่ <strong>กรมทรัพย์สินทางปัญญา (DIP)</strong> ใช้หลักกฎหมายทั่วไปในการพิจารณา โดยยึดหลักสำคัญว่า <strong>"ผู้สร้างสรรค์งานอันมีลิขสิทธิ์ต้องเป็น 'มนุษย์' (Human Authorship) เท่านั้น"</strong>
+                        </p>
 
-                <!-- ตารางสถานะทางกฎหมาย 3 ระดับ -->
-                <div class="space-y-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">สถานะทางกฎหมายแบ่งตามระดับการมีส่วนร่วมของมนุษย์</h2>
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                        <table class="rtable w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-                                    <th class="p-4 font-semibold">สถานะของผลงาน AI</th>
-                                    <th class="p-4 font-semibold">คำอธิบายทางกฎหมาย</th>
-                                    <th class="p-4 font-semibold">สิทธิในการใช้งานและฟ้องร้อง</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200 bg-white">
-                                <tr>
-                                    <td data-label="สถานะของผลงาน AI" class="p-4 font-medium text-rose-700">1. งานที่ AI สร้าง 100% (พิมพ์แค่ Prompt)</td>
-                                    <td data-label="คำอธิบายทางกฎหมาย" class="p-4 text-slate-700">ไม่มีลิขสิทธิ์ เพราะ AI ไม่ใช่บุคคล ส่วน Prompt สั้นๆ ถือเป็นแค่ความคิด/คำสั่ง ไม่ใช่การสร้างสรรค์</td>
-                                    <td data-label="สิทธิในการใช้งานและฟ้องร้อง" class="p-4 text-slate-700">คุณเอาไปใช้งานได้ (ตามเงื่อนไขแพลตฟอร์ม) แต่ห้ามคนอื่นก๊อปปี้ไปใช้ต่อหรือขายแข่งไม่ได้</td>
-                                </tr>
-                                <tr>
-                                    <td data-label="สถานะของผลงาน AI" class="p-4 font-medium text-emerald-700">2. มนุษย์นำงาน AI มาดัดแปลงต่ออย่างมีนัยสำคัญ</td>
-                                    <td data-label="คำอธิบายทางกฎหมาย" class="p-4 text-slate-700">มีลิขสิทธิ์เฉพาะส่วนที่มนุษย์สร้างสรรค์เพิ่ม เช่น นำภาพจาก AI มาวาดทับ ตัดต่อ จัดองค์ประกอบ หรือเรียบเรียงใหม่</td>
-                                    <td data-label="สิทธิในการใช้งานและฟ้องร้อง" class="p-4 text-slate-700">คุ้มครองเฉพาะส่วนที่เป็นฝีมือมนุษย์ แต่ตัวภาพหรือข้อความ AI ตั้งต้นยังคงไม่มีลิขสิทธิ์</td>
-                                </tr>
-                                <tr>
-                                    <td data-label="สถานะของผลงาน AI" class="p-4 font-medium text-amber-700">3. งาน AI ที่สร้างเลียนแบบงานมีลิขสิทธิ์เดิม</td>
-                                    <td data-label="คำอธิบายทางกฎหมาย" class="p-4 text-slate-700">เสี่ยงละเมิดลิขสิทธิ์ผู้อื่น หากสั่ง AI วาดตัวละครดัง หรือเลียนแบบลายเส้นศิลปินแบบเจาะจงเพื่อนำไปค้าขาย</td>
-                                    <td data-label="สิทธิในการใช้งานและฟ้องร้อง" class="p-4 text-slate-700">เจ้าของลิขสิทธิ์ตัวจริงสามารถฟ้องร้องเรียกค่าเสียหายได้ตามปกติ</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="grid md:grid-cols-2 gap-4 pt-2">
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 4 และ มาตรา 8 (นิยามผู้สร้างสรรค์)</span>
+                                <p class="text-sm text-slate-700">กำหนดให้ลิขสิทธิ์เกิดแก่ "ผู้ทำหรือผู้ก่อให้เกิดงานสร้างสรรค์" ซึ่งผูกโยงไว้กับมนุษย์หรือนิติบุคคล ปัจจุบันแบบฟอร์มแจ้งข้อมูลลิขสิทธิ์ของกรมทรัพย์สินทางปัญญาได้เพิ่มช่องให้ระบุว่ามีการใช้ Generative AI ร่วมด้วยหรือไม่ และต้องชี้แจงขอบเขตการใช้งานของ AI</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 6 วรรคสอง (ขอบเขตความคุ้มครอง)</span>
+                                <p class="text-sm text-slate-700">กฎหมายลิขสิทธิ์ไม่คุ้มครองความคิด ขั้นตอน หรือสไตล์/แนวทาง แต่คุ้มครองเฉพาะ "การแสดงออกซึ่งความคิด" (Expression) การพิมพ์ Prompt สั้นๆ จึงถือเป็นเพียงคำสั่งหรือไอเดีย</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 11 (งานดัดแปลง)</span>
+                                <p class="text-sm text-slate-700">หากนำงาน AI มาดัดแปลง วาดทับ ตัดต่อ หรือจัดองค์ประกอบเพิ่มเติมด้วยฝีมือมนุษย์จนเกิดความสร้างสรรค์ใหม่ จะได้รับความคุ้มครองเฉพาะส่วนที่มนุษย์สร้างขึ้นใหม่</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-blue-700 text-sm block mb-1">มาตรา 27, 28 และ มาตรา 31 (การละเมิดลิขสิทธิ์)</span>
+                                <p class="text-sm text-slate-700">การใช้ AI ทำซ้ำ ดัดแปลง หรือเลียนแบบงานมีลิขสิทธิ์ของผู้อื่น (เช่น โคลนเสียงร้อง หรือเจนตัวละครดัง) โดยไม่ได้รับอนุญาต ถือเป็นการละเมิดลิขสิทธิ์ และผู้ที่นำงานละเมิดนั้นไปขายต่อทั้งที่รู้หรือควรรู้จะมีความผิดฐานละเมิดรองด้วย</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
 
-                <!-- แนวโน้มในต่างประเทศ -->
-                <div class="grid md:grid-cols-2 gap-5">
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
-                        <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-globe text-blue-600"></i> แนวโน้มในต่างประเทศ (สากล)
+                    <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-6 space-y-2">
+                        <h3 class="font-bold text-amber-950 flex items-center gap-2 text-base sm:text-lg">
+                            <i class="fa-solid fa-lightbulb text-amber-600"></i> ตัวอย่างการนำหลักกฎหมายไปใช้จริง
                         </h3>
-                        <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
-                            <li><strong>สหรัฐอเมริกา:</strong> สำนักงานลิขสิทธิ์สหรัฐฯ (USCO) ยืนยันว่างานศิลปะที่สร้างโดย AI ล้วนๆ ไม่สามารถจดทะเบียนลิขสิทธิ์ได้ (เช่น เคสการ์ตูน <em>Zarya of the Dawn</em> ที่คุ้มครองเฉพาะเนื้อเรื่องที่คนเขียน แต่ไม่คุ้มครองภาพ AI)</li>
-                            <li><strong>จีน:</strong> ศาลอินเทอร์เน็ตกรุงปักกิ่งเคยตัดสินคุ้มครองลิขสิทธิ์ภาพ <em>Spring Breeze Brought Tenderness</em> เนื่องจากผู้ใช้พิสูจน์ได้ว่าปรับแต่ง Prompt และพารามิเตอร์อย่างละเอียดจนสะท้อนการตัดสินใจทางสุนทรียศาสตร์ของมนุษย์</li>
-                            <li><strong>สหราชอาณาจักร:</strong> มีบทบัญญัติเฉพาะ (CDPA 1988 มาตรา 9(3)) เปิดช่องให้ "ผู้ที่จัดการให้เกิดงานที่คอมพิวเตอร์สร้างขึ้น" เป็นผู้สร้างสรรค์ได้</li>
-                        </ul>
+                        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                            <strong>สถานการณ์:</strong> "บอส" พิมพ์คำสั่งสั้นๆ ว่า <em>"แมวส้มใส่ชุดนักบินอวกาศ สไตล์การ์ตูน"</em> ลงใน AI แล้วนำภาพที่ได้มาทำสติกเกอร์ขายทันที ต่อมามีร้านอื่นเซฟภาพแมวส้มนี้ไปพิมพ์เสื้อขายแข่ง<br>
+                            <strong>ผลทางกฎหมาย:</strong> ภาพแมวส้มนี้สร้างโดย AI 100% จึง <strong>ไม่มีลิขสิทธิ์ตาม มาตรา 4 และ มาตรา 8</strong> บอสสามารถนำไปขายได้ตามเงื่อนไขแพลตฟอร์ม แต่ไม่สามารถฟ้องร้องห้ามร้านอื่นก๊อปปี้ภาพนี้ไปใช้ต่อได้ แต่หากบอสนำภาพ AI มาวาดเส้นใหม่ ปรับสีหน้า และออกแบบพื้นหลังเพิ่มเองอย่างมีนัยสำคัญ บอสจึงจะได้ลิขสิทธิ์เฉพาะในส่วนที่วาดและออกแบบเพิ่มตาม <strong>มาตรา 11</strong>
+                        </p>
                     </div>
 
-                    <!-- ตารางเปรียบเทียบเงื่อนไขแพลตฟอร์ม AI -->
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
-                        <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-file-contract text-indigo-600"></i> เงื่อนไขการใช้งานเชิงพาณิชย์ (Terms of Service)
-                        </h3>
-                        <div class="overflow-x-auto">
-                            <table class="rtable w-full text-left text-xs border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
-                                <thead class="bg-slate-100 text-slate-800">
-                                    <tr>
-                                        <th class="p-2.5">เครื่องมือ AI</th>
-                                        <th class="p-2.5">แผนฟรี</th>
-                                        <th class="p-2.5">แผนเสียเงิน</th>
-                                        <th class="p-2.5">ข้อควรระวังสำคัญ</th>
+                    <div class="space-y-3">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">สถานะทางกฎหมายแบ่งตามระดับการมีส่วนร่วมของมนุษย์</h2>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="rtable w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                                        <th class="p-4 font-semibold">สถานะของผลงาน AI</th>
+                                        <th class="p-4 font-semibold">คำอธิบายทางกฎหมาย</th>
+                                        <th class="p-4 font-semibold">สิทธิในการใช้งานและฟ้องร้อง</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-slate-200">
+                                <tbody class="divide-y divide-slate-200 bg-white">
                                     <tr>
-                                        <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">ChatGPT / DALL-E</td>
-                                        <td data-label="แผนฟรี" class="p-2.5 text-emerald-600">ได้</td>
-                                        <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
-                                        <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">โอนสิทธิ์ผลลัพธ์ให้ผู้ใช้ แต่ไม่การันตีว่าภาพจะไม่ซ้ำคนอื่น</td>
+                                        <td data-label="สถานะของผลงาน AI" class="p-4 font-medium text-rose-700">1. งานที่ AI สร้าง 100% (พิมพ์แค่ Prompt)</td>
+                                        <td data-label="คำอธิบายทางกฎหมาย" class="p-4 text-slate-700">ไม่มีลิขสิทธิ์ เพราะ AI ไม่ใช่บุคคล ส่วน Prompt สั้นๆ ถือเป็นแค่ความคิด/คำสั่ง ไม่ใช่การสร้างสรรค์</td>
+                                        <td data-label="สิทธิในการใช้งานและฟ้องร้อง" class="p-4 text-slate-700">คุณเอาไปใช้งานได้ (ตามเงื่อนไขแพลตฟอร์ม) แต่ห้ามคนอื่นก๊อปปี้ไปใช้ต่อหรือขายแข่งไม่ได้</td>
                                     </tr>
                                     <tr>
-                                        <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Midjourney</td>
-                                        <td data-label="แผนฟรี" class="p-2.5 text-rose-600">ไม่มีแผนฟรี</td>
-                                        <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
-                                        <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">บริษัทที่มีรายได้เกิน $1M/ปี ต้องใช้แผน Pro หรือ Mega</td>
+                                        <td data-label="สถานะของผลงาน AI" class="p-4 font-medium text-emerald-700">2. มนุษย์นำงาน AI มาดัดแปลงต่ออย่างมีนัยสำคัญ</td>
+                                        <td data-label="คำอธิบายทางกฎหมาย" class="p-4 text-slate-700">มีลิขสิทธิ์เฉพาะส่วนที่มนุษย์สร้างสรรค์เพิ่ม เช่น นำภาพจาก AI มาวาดทับ ตัดต่อ จัดองค์ประกอบ หรือเรียบเรียงใหม่</td>
+                                        <td data-label="สิทธิในการใช้งานและฟ้องร้อง" class="p-4 text-slate-700">คุ้มครองเฉพาะส่วนที่เป็นฝีมือมนุษย์ แต่ตัวภาพหรือข้อความ AI ตั้งต้นยังคงไม่มีลิขสิทธิ์</td>
                                     </tr>
                                     <tr>
-                                        <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Adobe Firefly</td>
-                                        <td data-label="แผนฟรี" class="p-2.5 text-emerald-600">ได้*</td>
-                                        <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
-                                        <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">เทรนจากภาพถูกลิขสิทธิ์ Adobe Stock ลดความเสี่ยงโดนฟ้อง</td>
-                                    </tr>
-                                    <tr>
-                                        <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Suno / Udio (เพลง)</td>
-                                        <td data-label="แผนฟรี" class="p-2.5 text-rose-600 font-semibold">ห้าม</td>
-                                        <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
-                                        <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">เพลงที่สร้างตอนใช้ฟรี ห้ามนำไปเปิดสร้างรายได้เด็ดขาด</td>
-                                    </tr>
-                                    <tr>
-                                        <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Canva Magic Media</td>
-                                        <td data-label="แผนฟรี" class="p-2.5 text-emerald-600">ได้</td>
-                                        <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
-                                        <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">ห้ามนำภาพ AI เดี่ยวๆ ไปจดเครื่องหมายการค้า (Trademark)</td>
+                                        <td data-label="สถานะของผลงาน AI" class="p-4 font-medium text-amber-700">3. งาน AI ที่สร้างเลียนแบบงานมีลิขสิทธิ์เดิม</td>
+                                        <td data-label="คำอธิบายทางกฎหมาย" class="p-4 text-slate-700">เสี่ยงละเมิดลิขสิทธิ์ผู้อื่น หากสั่ง AI วาดตัวละครดัง หรือเลียนแบบลายเส้นศิลปินแบบเจาะจงเพื่อนำไปค้าขาย</td>
+                                        <td data-label="สิทธิในการใช้งานและฟ้องร้อง" class="p-4 text-slate-700">เจ้าของลิขสิทธิ์ตัวจริงสามารถฟ้องร้องเรียกค่าเสียหายได้ตามปกติ</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
+
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-globe text-blue-600"></i> แนวโน้มในต่างประเทศ (สากล)
+                            </h3>
+                            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+                                <li><strong>สหรัฐอเมริกา:</strong> สำนักงานลิขสิทธิ์สหรัฐฯ (USCO) ยืนยันว่างานศิลปะที่สร้างโดย AI ล้วนๆ ไม่สามารถจดทะเบียนลิขสิทธิ์ได้ (เช่น เคสการ์ตูน <em>Zarya of the Dawn</em> ที่คุ้มครองเฉพาะเนื้อเรื่องที่คนเขียน แต่ไม่คุ้มครองภาพ AI)</li>
+                                <li><strong>จีน:</strong> ศาลอินเทอร์เน็ตกรุงปักกิ่งเคยตัดสินคุ้มครองลิขสิทธิ์ภาพ <em>Spring Breeze Brought Tenderness</em> เนื่องจากผู้ใช้พิสูจน์ได้ว่าปรับแต่ง Prompt และพารามิเตอร์อย่างละเอียดจนสะท้อนการตัดสินใจทางสุนทรียศาสตร์ของมนุษย์</li>
+                                <li><strong>สหราชอาณาจักร:</strong> มีบทบัญญัติเฉพาะ (CDPA 1988 มาตรา 9(3)) เปิดช่องให้ "ผู้ที่จัดการให้เกิดงานที่คอมพิวเตอร์สร้างขึ้น" เป็นผู้สร้างสรรค์ได้</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-file-contract text-indigo-600"></i> เงื่อนไขการใช้งานเชิงพาณิชย์ (Terms of Service)
+                            </h3>
+                            <div class="overflow-x-auto">
+                                <table class="rtable w-full text-left text-xs border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+                                    <thead class="bg-slate-100 text-slate-800">
+                                        <tr>
+                                            <th class="p-2.5">เครื่องมือ AI</th>
+                                            <th class="p-2.5">แผนฟรี</th>
+                                            <th class="p-2.5">แผนเสียเงิน</th>
+                                            <th class="p-2.5">ข้อควรระวังสำคัญ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr>
+                                            <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">ChatGPT / DALL-E</td>
+                                            <td data-label="แผนฟรี" class="p-2.5 text-emerald-600">ได้</td>
+                                            <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
+                                            <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">โอนสิทธิ์ผลลัพธ์ให้ผู้ใช้ แต่ไม่การันตีว่าภาพจะไม่ซ้ำคนอื่น</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Midjourney</td>
+                                            <td data-label="แผนฟรี" class="p-2.5 text-rose-600">ไม่มีแผนฟรี</td>
+                                            <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
+                                            <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">บริษัทที่มีรายได้เกิน $1M/ปี ต้องใช้แผน Pro หรือ Mega</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Adobe Firefly</td>
+                                            <td data-label="แผนฟรี" class="p-2.5 text-emerald-600">ได้*</td>
+                                            <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
+                                            <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">เทรนจากภาพถูกลิขสิทธิ์ Adobe Stock ลดความเสี่ยงโดนฟ้อง</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Suno / Udio (เพลง)</td>
+                                            <td data-label="แผนฟรี" class="p-2.5 text-rose-600 font-semibold">ห้าม</td>
+                                            <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
+                                            <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">เพลงที่สร้างตอนใช้ฟรี ห้ามนำไปเปิดสร้างรายได้เด็ดขาด</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="เครื่องมือ AI" class="p-2.5 font-semibold">Canva Magic Media</td>
+                                            <td data-label="แผนฟรี" class="p-2.5 text-emerald-600">ได้</td>
+                                            <td data-label="แผนเสียเงิน" class="p-2.5 text-emerald-600">ได้</td>
+                                            <td data-label="ข้อควรระวังสำคัญ" class="p-2.5">ห้ามนำภาพ AI เดี่ยวๆ ไปจดเครื่องหมายการค้า (Trademark)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- ส่วนแสดงเนื้อหาเพิ่มเติมที่อาจารย์สร้างขึ้น -->
+                <div id="custom-lessons-law" class="space-y-4"></div>
             </div>
         </section>
 
@@ -607,90 +700,95 @@
         <!-- =================================================================== -->
         <section id="page-ethics" class="page-section hidden fade-in space-y-5 sm:space-y-8">
             <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-                <div class="border-b border-slate-100 pb-5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-purple-600">มิติที่ 2 • Digital Ethics</span>
-                    <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">จริยธรรมดิจิทัล: ทำได้ตามกฎหมาย แต่เหมาะสมหรือไม่?</h1>
+                <div class="border-b border-slate-100 pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-purple-600">มิติที่ 2 • Digital Ethics</span>
+                        <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">จริยธรรมดิจิทัล: ทำได้ตามกฎหมาย แต่เหมาะสมหรือไม่?</h1>
+                    </div>
+                    <button onclick="openLessonManager('ethics')" class="teacher-only hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm border border-amber-300 items-center gap-1.5 self-start">
+                        <i class="fa-solid fa-pen-to-square"></i> แก้ไข / เพิ่มเนื้อหาหน้านี้
+                    </button>
                 </div>
 
-                <!-- ประเด็นจริยธรรมหลัก -->
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="p-4 sm:p-6 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center">
-                            <i class="fa-solid fa-paintbrush"></i>
+                <div id="lesson-body-ethics" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="p-4 sm:p-6 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-paintbrush"></i>
+                            </div>
+                            <h2 class="text-lg font-bold text-slate-900">1. การเลียนแบบสไตล์ศิลปิน (Style Mimicry)</h2>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                แม้กฎหมายลิขสิทธิ์จะไม่คุ้มครอง "ลายเส้นหรือสไตล์เฉพาะตัว" แต่การป้อนชื่อศิลปินที่ยังมีชีวิตอยู่ลงใน Prompt เพื่อให้ AI ลอกเลียนเอกลักษณ์ไปผลิตงานขายแข่ง ถือเป็นการเอาเปรียบเจ้าของผลงานต้นแบบ และผู้ให้บริการ AI ส่วนใหญ่จะตัดความคุ้มครองทางกฎหมายออกทันทีหากพบว่าผู้ใช้จงใจสั่งเลียนแบบงานผู้อื่น
+                            </p>
                         </div>
-                        <h2 class="text-lg font-bold text-slate-900">1. การเลียนแบบสไตล์ศิลปิน (Style Mimicry)</h2>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            แม้กฎหมายลิขสิทธิ์จะไม่คุ้มครอง "ลายเส้นหรือสไตล์เฉพาะตัว" แต่การป้อนชื่อศิลปินที่ยังมีชีวิตอยู่ลงใน Prompt เพื่อให้ AI ลอกเลียนเอกลักษณ์ไปผลิตงานขายแข่ง ถือเป็นการเอาเปรียบเจ้าของผลงานต้นแบบ และผู้ให้บริการ AI ส่วนใหญ่จะตัดความคุ้มครองทางกฎหมายออกทันทีหากพบว่าผู้ใช้จงใจสั่งเลียนแบบงานผู้อื่น
-                        </p>
+                        <div class="p-4 sm:p-6 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
+                            <h2 class="text-lg font-bold text-slate-900">2. ความโปร่งใสและการติดป้ายกำกับ (AI Disclosure)</h2>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                การนำภาพหรือบทความที่ AI สร้าง 100% ไปขายโดยอ้างว่าเป็นงานวาดมือหรือเขียนเองทั้งหมด ถือเป็นการหลอกลวงผู้บริโภคและผู้ว่าจ้าง ปัจจุบันแนวทางกำกับดูแล AI ในไทย (เช่น ร่าง พ.ร.บ. AI ของ ETDA) เริ่มส่งเสริมให้สื่อโฆษณาหรือคอนเทนต์สาธารณะระบุอย่างชัดเจนว่าเป็นผลงานจาก AI
+                            </p>
+                        </div>
                     </div>
-                    <div class="p-4 sm:p-6 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
-                            <i class="fa-solid fa-tag"></i>
+
+                    <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-users-viewfinder text-purple-600"></i> ใครคือผู้ได้รับผลกระทบจากประเด็นนี้?
+                        </h2>
+                        <div class="grid sm:grid-cols-3 gap-4 text-sm">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <strong class="text-slate-900 block mb-1">1. ศิลปินและนักสร้างสรรค์อิสระ</strong>
+                                <span class="text-slate-600">สูญเสียโอกาสทางรายได้ ถูกลดทอนคุณค่าในลายเส้นที่ฝึกฝนมาหลายปี และอาจถูกนำผลงานไปเทรน AI โดยไม่ยินยอม</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <strong class="text-slate-900 block mb-1">2. ผู้ว่าจ้างและลูกค้าธุรกิจ</strong>
+                                <span class="text-slate-600">เสี่ยงได้งานที่ไม่มีลิขสิทธิ์ผูกขาด (คู่แข่งนำไปใช้ซ้ำได้) หากนักออกแบบปกปิดว่าใช้ AI สร้างงานทั้งหมด</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <strong class="text-slate-900 block mb-1">3. ผู้บริโภคและสังคม</strong>
+                                <span class="text-slate-600">เกิดความสับสนระหว่างงานฝีมือมนุษย์กับงานสังเคราะห์ และลดทอนความน่าเชื่อถือของวงการสร้างสรรค์</span>
+                            </div>
                         </div>
-                        <h2 class="text-lg font-bold text-slate-900">2. ความโปร่งใสและการติดป้ายกำกับ (AI Disclosure)</h2>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            การนำภาพหรือบทความที่ AI สร้าง 100% ไปขายโดยอ้างว่าเป็นงานวาดมือหรือเขียนเองทั้งหมด ถือเป็นการหลอกลวงผู้บริโภคและผู้ว่าจ้าง ปัจจุบันแนวทางกำกับดูแล AI ในไทย (เช่น ร่าง พ.ร.บ. AI ของ ETDA) เริ่มส่งเสริมให้สื่อโฆษณาหรือคอนเทนต์สาธารณะระบุอย่างชัดเจนว่าเป็นผลงานจาก AI
-                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">เปรียบเทียบทางเลือกในการใช้ AI สร้างสรรค์ผลงาน</h2>
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <div class="p-4 sm:p-6 rounded-2xl border-2 border-rose-200 bg-rose-50/40 space-y-3">
+                                <span class="inline-block px-3 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">ทางเลือกที่ A (ไม่แนะนำ)</span>
+                                <h3 class="text-lg font-bold text-slate-900">ใช้ AI เลียนแบบลายเส้นศิลปินและปกปิดที่มา</h3>
+                                <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                                    <li>พิมพ์ชื่อศิลปินดังใน Prompt เพื่อให้งานออกมาสวยรวดเร็ว</li>
+                                    <li>ส่งมอบงานให้ลูกค้าหรือขายออนไลน์โดยไม่แจ้งว่าใช้ AI</li>
+                                    <li><strong>ผลเสีย:</strong> เสี่ยงต่อการถูกสังคมวิพากษ์วิจารณ์ (Cancel Culture) ทำลายชื่อเสียงวิชาชีพ และอาจถูกฟ้องร้องหากลูกค้าพบว่างานไม่มีลิขสิทธิ์</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 sm:p-6 rounded-2xl border-2 border-emerald-300 bg-emerald-50/50 space-y-3">
+                                <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">ทางเลือกที่ B (ข้อเสนอที่เหมาะสม)</span>
+                                <h3 class="text-lg font-bold text-slate-900">ใช้ AI เป็นเครื่องมือช่วยคิดและเปิดเผยอย่างโปร่งใส</h3>
+                                <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                                    <li>ใช้ AI เพื่อวางโครงร่างหรือหาไอเดีย (Moodboard) โดยไม่ระบุชื่อเลียนแบบศิลปินที่มีชีวิต</li>
+                                    <li>นำมาวาดใหม่ ปรับแก้ และสร้างสรรค์ต่อด้วยฝีมือตนเอง</li>
+                                    <li><strong>ข้อดี:</strong> ผลงานมีลิขสิทธิ์ในส่วนที่มนุษย์สร้างขึ้น เคารพเจ้าของผลงานต้นแบบ และสร้างความเชื่อมั่นระยะยาวให้กับลูกค้าและผู้บริโภค</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-purple-900 text-white space-y-2">
+                            <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-award text-amber-400"></i> บทสรุปข้อเสนอเชิงจริยธรรม
+                            </h3>
+                            <p class="text-sm sm:text-base text-purple-100 leading-relaxed">
+                                ควรเลือก <strong>ทางเลือกที่ B</strong> เพราะความยั่งยืนในอาชีพสร้างสรรค์ไม่ได้ขึ้นอยู่กับความเร็วเพียงอย่างเดียว แต่ขึ้นอยู่กับ <strong>"ความน่าเชื่อถือและจรรยาบรรณ"</strong> การใช้ AI อย่างโปร่งใสและให้เกียรติเพื่อนร่วมอาชีพช่วยให้เทคโนโลยีเติบโตควบคู่ไปกับศิลปินได้อย่างสมดุล
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- ระบุผู้ได้รับผลกระทบ -->
-                <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-users-viewfinder text-purple-600"></i> ใครคือผู้ได้รับผลกระทบจากประเด็นนี้?
-                    </h2>
-                    <div class="grid sm:grid-cols-3 gap-4 text-sm">
-                        <div class="bg-white p-4 rounded-xl border border-slate-200">
-                            <strong class="text-slate-900 block mb-1">1. ศิลปินและนักสร้างสรรค์อิสระ</strong>
-                            <span class="text-slate-600">สูญเสียโอกาสทางรายได้ ถูกลดทอนคุณค่าในลายเส้นที่ฝึกฝนมาหลายปี และอาจถูกนำผลงานไปเทรน AI โดยไม่ยินยอม</span>
-                        </div>
-                        <div class="bg-white p-4 rounded-xl border border-slate-200">
-                            <strong class="text-slate-900 block mb-1">2. ผู้ว่าจ้างและลูกค้าธุรกิจ</strong>
-                            <span class="text-slate-600">เสี่ยงได้งานที่ไม่มีลิขสิทธิ์ผูกขาด (คู่แข่งนำไปใช้ซ้ำได้) หากนักออกแบบปกปิดว่าใช้ AI สร้างงานทั้งหมด</span>
-                        </div>
-                        <div class="bg-white p-4 rounded-xl border border-slate-200">
-                            <strong class="text-slate-900 block mb-1">3. ผู้บริโภคและสังคม</strong>
-                            <span class="text-slate-600">เกิดความสับสนระหว่างงานฝีมือมนุษย์กับงานสังเคราะห์ และลดทอนความน่าเชื่อถือของวงการสร้างสรรค์</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- เปรียบเทียบทางเลือก 2 ทาง + ข้อเสนอพร้อมเหตุผล -->
-                <div class="space-y-4">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">เปรียบเทียบทางเลือกในการใช้ AI สร้างสรรค์ผลงาน</h2>
-                    <div class="grid md:grid-cols-2 gap-5">
-                        <!-- ทางเลือก A -->
-                        <div class="p-4 sm:p-6 rounded-2xl border-2 border-rose-200 bg-rose-50/40 space-y-3">
-                            <span class="inline-block px-3 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">ทางเลือกที่ A (ไม่แนะนำ)</span>
-                            <h3 class="text-lg font-bold text-slate-900">ใช้ AI เลียนแบบลายเส้นศิลปินและปกปิดที่มา</h3>
-                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
-                                <li>พิมพ์ชื่อศิลปินดังใน Prompt เพื่อให้งานออกมาสวยรวดเร็ว</li>
-                                <li>ส่งมอบงานให้ลูกค้าหรือขายออนไลน์โดยไม่แจ้งว่าใช้ AI</li>
-                                <li><strong>ผลเสีย:</strong> เสี่ยงต่อการถูกสังคมวิพากษ์วิจารณ์ (Cancel Culture) ทำลายชื่อเสียงวิชาชีพ และอาจถูกฟ้องร้องหากลูกค้าพบว่างานไม่มีลิขสิทธิ์</li>
-                            </ul>
-                        </div>
-
-                        <!-- ทางเลือก B -->
-                        <div class="p-4 sm:p-6 rounded-2xl border-2 border-emerald-300 bg-emerald-50/50 space-y-3">
-                            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">ทางเลือกที่ B (ข้อเสนอที่เหมาะสม)</span>
-                            <h3 class="text-lg font-bold text-slate-900">ใช้ AI เป็นเครื่องมือช่วยคิดและเปิดเผยอย่างโปร่งใส</h3>
-                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
-                                <li>ใช้ AI เพื่อวางโครงร่างหรือหาไอเดีย (Moodboard) โดยไม่ระบุชื่อเลียนแบบศิลปินที่มีชีวิต</li>
-                                <li>นำมาวาดใหม่ ปรับแก้ และสร้างสรรค์ต่อด้วยฝีมือตนเอง</li>
-                                <li><strong>ข้อดี:</strong> ผลงานมีลิขสิทธิ์ในส่วนที่มนุษย์สร้างขึ้น เคารพเจ้าของผลงานต้นแบบ และสร้างความเชื่อมั่นระยะยาวให้กับลูกค้าและผู้บริโภค</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-purple-900 text-white space-y-2">
-                        <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
-                            <i class="fa-solid fa-award text-amber-400"></i> บทสรุปข้อเสนอเชิงจริยธรรม
-                        </h3>
-                        <p class="text-sm sm:text-base text-purple-100 leading-relaxed">
-                            ควรเลือก <strong>ทางเลือกที่ B</strong> เพราะความยั่งยืนในอาชีพสร้างสรรค์ไม่ได้ขึ้นอยู่กับความเร็วเพียงอย่างเดียว แต่ขึ้นอยู่กับ <strong>"ความน่าเชื่อถือและจรรยาบรรณ"</strong> การใช้ AI อย่างโปร่งใสและให้เกียรติเพื่อนร่วมอาชีพช่วยให้เทคโนโลยีเติบโตควบคู่ไปกับศิลปินได้อย่างสมดุล
-                        </p>
-                    </div>
-                </div>
+                <!-- ส่วนแสดงเนื้อหาเพิ่มเติมที่อาจารย์สร้างขึ้น -->
+                <div id="custom-lessons-ethics" class="space-y-4"></div>
             </div>
         </section>
 
@@ -699,73 +797,79 @@
         <!-- =================================================================== -->
         <section id="page-security" class="page-section hidden fade-in space-y-5 sm:space-y-8">
             <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-                <div class="border-b border-slate-100 pb-5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">มิติที่ 3 • Digital Security</span>
-                    <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">ความปลอดภัยดิจิทัล: ป้องกันข้อมูลรั่วไหลและปกป้องผลงาน</h1>
+                <div class="border-b border-slate-100 pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">มิติที่ 3 • Digital Security</span>
+                        <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">ความปลอดภัยดิจิทัล: ป้องกันข้อมูลรั่วไหลและปกป้องผลงาน</h1>
+                    </div>
+                    <button onclick="openLessonManager('security')" class="teacher-only hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm border border-amber-300 items-center gap-1.5 self-start">
+                        <i class="fa-solid fa-pen-to-square"></i> แก้ไข / เพิ่มเนื้อหาหน้านี้
+                    </button>
                 </div>
 
-                <!-- ความเสี่ยงและมาตรการป้องกัน 2 ข้อ -->
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- ความเสี่ยงที่ 1 -->
-                    <div class="rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 bg-slate-50/50">
-                        <div class="flex items-center gap-3">
-                            <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">1</span>
-                            <h2 class="text-lg font-bold text-slate-900">ความเสี่ยง: ข้อมูลความลับรั่วไหลสู่ระบบเทรน AI (Data Leakage)</h2>
+                <div id="lesson-body-security" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 bg-slate-50/50">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">1</span>
+                                <h2 class="text-lg font-bold text-slate-900">ความเสี่ยง: ข้อมูลความลับรั่วไหลสู่ระบบเทรน AI (Data Leakage)</h2>
+                            </div>
+                            <p class="text-sm text-slate-700">
+                                <strong>สาเหตุ:</strong> การนำข้อมูลบริษัท ความลับทางการค้า ไฟล์งานลูกค้า หรือข้อมูลส่วนบุคคล (ที่อยู่ภายใต้ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 / PDPA) ไปป้อนลงใน AI สาธารณะ ซึ่งอาจถูกบันทึกและนำไปประมวลผลแสดงให้ผู้ใช้อื่นเห็นได้
+                            </p>
+                            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">
+                                <span class="text-xs font-bold text-teal-800 uppercase block"><i class="fa-solid fa-shield-check"></i> มาตรการป้องกัน</span>
+                                <ul class="text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                    <li>เข้าไปปิดฟีเจอร์อนุญาตให้นำข้อมูลไปฝึกฝนโมเดล (<strong>Opt-out Data Training</strong>) ในหน้าตั้งค่าบัญชี AI</li>
+                                    <li>ห้ามป้อนข้อมูลส่วนบุคคลของลูกค้า รหัสผ่าน หรือความลับทางธุรกิจลงใน Prompt</li>
+                                </ul>
+                            </div>
                         </div>
-                        <p class="text-sm text-slate-700">
-                            <strong>สาเหตุ:</strong> การนำข้อมูลบริษัท ความลับทางการค้า ไฟล์งานลูกค้า หรือข้อมูลส่วนบุคคล (ที่อยู่ภายใต้ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 / PDPA) ไปป้อนลงใน AI สาธารณะ ซึ่งอาจถูกบันทึกและนำไปประมวลผลแสดงให้ผู้ใช้อื่นเห็นได้
-                        </p>
-                        <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">
-                            <span class="text-xs font-bold text-teal-800 uppercase block"><i class="fa-solid fa-shield-check"></i> มาตรการป้องกัน</span>
-                            <ul class="text-sm text-slate-700 list-disc pl-5 space-y-1">
-                                <li>เข้าไปปิดฟีเจอร์อนุญาตให้นำข้อมูลไปฝึกฝนโมเดล (<strong>Opt-out Data Training</strong>) ในหน้าตั้งค่าบัญชี AI</li>
-                                <li>ห้ามป้อนข้อมูลส่วนบุคคลของลูกค้า รหัสผ่าน หรือความลับทางธุรกิจลงใน Prompt</li>
-                            </ul>
+
+                        <div class="rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 bg-slate-50/50">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">2</span>
+                                <h2 class="text-lg font-bold text-slate-900">ความเสี่ยง: ผลงานถูกดูดข้อมูล (Data Scraping) และความสับสนเรื่องสิทธิ์</h2>
+                            </div>
+                            <p class="text-sm text-slate-700">
+                                <strong>สาเหตุ:</strong> การโพสต์ผลงานลงโซเชียลมีเดียโดยไม่ป้องกัน ทำให้ระบบอัตโนมัติดูดภาพไปเทรน AI รวมถึงการเข้าใจผิดว่า "แพลตฟอร์มอนุญาตให้ใช้เชิงพาณิชย์ = เราได้เป็นเจ้าของลิขสิทธิ์"
+                            </p>
+                            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">
+                                <span class="text-xs font-bold text-teal-800 uppercase block"><i class="fa-solid fa-shield-check"></i> มาตรการป้องกัน</span>
+                                <ul class="text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                    <li>ใช้เครื่องมือเคลือบพิกเซลรบกวนการเรียนรู้ของ AI (เช่น <strong>Glaze</strong> หรือ <strong>Nightshade</strong>) ก่อนโพสต์ผลงาน</li>
+                                    <li>เก็บหลักฐานขั้นตอนการทำงาน 3 ส่วน: (1) ประวัติ Prompt (2) ไฟล์ต้นฉบับ AI (3) ไฟล์เลเยอร์ที่มนุษย์แก้ไข (.psd, .ai)</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- ความเสี่ยงที่ 2 -->
-                    <div class="rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 bg-slate-50/50">
-                        <div class="flex items-center gap-3">
-                            <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">2</span>
-                            <h2 class="text-lg font-bold text-slate-900">ความเสี่ยง: ผลงานถูกดูดข้อมูล (Data Scraping) และความสับสนเรื่องสิทธิ์</h2>
-                        </div>
-                        <p class="text-sm text-slate-700">
-                            <strong>สาเหตุ:</strong> การโพสต์ผลงานลงโซเชียลมีเดียโดยไม่ป้องกัน ทำให้ระบบอัตโนมัติดูดภาพไปเทรน AI รวมถึงการเข้าใจผิดว่า "แพลตฟอร์มอนุญาตให้ใช้เชิงพาณิชย์ = เราได้เป็นเจ้าของลิขสิทธิ์"
-                        </p>
-                        <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">
-                            <span class="text-xs font-bold text-teal-800 uppercase block"><i class="fa-solid fa-shield-check"></i> มาตรการป้องกัน</span>
-                            <ul class="text-sm text-slate-700 list-disc pl-5 space-y-1">
-                                <li>ใช้เครื่องมือเคลือบพิกเซลรบกวนการเรียนรู้ของ AI (เช่น <strong>Glaze</strong> หรือ <strong>Nightshade</strong>) ก่อนโพสต์ผลงาน</li>
-                                <li>เก็บหลักฐานขั้นตอนการทำงาน 3 ส่วน: (1) ประวัติ Prompt (2) ไฟล์ต้นฉบับ AI (3) ไฟล์เลเยอร์ที่มนุษย์แก้ไข (.psd, .ai)</li>
-                            </ul>
+                    <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-8 space-y-4 sm:space-y-5">
+                        <h2 class="text-xl font-bold flex items-center gap-2 text-amber-400">
+                            <i class="fa-solid fa-truck-medical"></i> ลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุละเมิดหรือข้อมูลรั่วไหล
+                        </h2>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="bg-white/10 rounded-2xl p-5 border border-white/15 space-y-2">
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 text-xs font-bold">ขั้นตอนที่ 1</span>
+                                <h3 class="font-bold text-base">ระงับและตัดการเชื่อมต่อ</h3>
+                                <p class="text-xs sm:text-sm text-slate-200">หยุดอัปโหลดข้อมูลเพิ่ม ลบประวัติแชตที่ป้อนข้อมูลลับออกทันที และเปลี่ยนรหัสผ่านบัญชีพร้อมเปิดระบบยืนยันตัวตน 2 ชั้น (2FA)</p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-5 border border-white/15 space-y-2">
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 text-xs font-bold">ขั้นตอนที่ 2</span>
+                                <h3 class="font-bold text-base">รวบรวมพยานหลักฐาน</h3>
+                                <p class="text-xs sm:text-sm text-slate-200">บันทึกภาพหน้าจอ (Screenshot) ที่เห็น URL วันเวลาชัดเจน และเตรียมไฟล์ต้นฉบับที่มีข้อมูลวันที่สร้าง (Metadata) เพื่อยืนยันความเป็นเจ้าของ</p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-5 border border-white/15 space-y-2">
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 text-xs font-bold">ขั้นตอนที่ 3</span>
+                                <h3 class="font-bold text-base">แจ้งลบเนื้อหา / แจ้งเหตุ</h3>
+                                <p class="text-xs sm:text-sm text-slate-200">ยื่นคำร้องแจ้งละเมิดลิขสิทธิ์ต่อแพลตฟอร์มที่เผยแพร่งาน (DMCA Takedown) หรือแจ้งเจ้าหน้าที่คุ้มครองข้อมูล (DPO) หากเป็นข้อมูลส่วนบุคคล</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- ลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุ -->
-                <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-8 space-y-4 sm:space-y-5">
-                    <h2 class="text-xl font-bold flex items-center gap-2 text-amber-400">
-                        <i class="fa-solid fa-truck-medical"></i> ลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุละเมิดหรือข้อมูลรั่วไหล
-                    </h2>
-                    <div class="grid sm:grid-cols-3 gap-4">
-                        <div class="bg-white/10 rounded-2xl p-5 border border-white/15 space-y-2">
-                            <span class="inline-block px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 text-xs font-bold">ขั้นตอนที่ 1</span>
-                            <h3 class="font-bold text-base">ระงับและตัดการเชื่อมต่อ</h3>
-                            <p class="text-xs sm:text-sm text-slate-200">หยุดอัปโหลดข้อมูลเพิ่ม ลบประวัติแชตที่ป้อนข้อมูลลับออกทันที และเปลี่ยนรหัสผ่านบัญชีพร้อมเปิดระบบยืนยันตัวตน 2 ชั้น (2FA)</p>
-                        </div>
-                        <div class="bg-white/10 rounded-2xl p-5 border border-white/15 space-y-2">
-                            <span class="inline-block px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 text-xs font-bold">ขั้นตอนที่ 2</span>
-                            <h3 class="font-bold text-base">รวบรวมพยานหลักฐาน</h3>
-                            <p class="text-xs sm:text-sm text-slate-200">บันทึกภาพหน้าจอ (Screenshot) ที่เห็น URL วันเวลาชัดเจน และเตรียมไฟล์ต้นฉบับที่มีข้อมูลวันที่สร้าง (Metadata) เพื่อยืนยันความเป็นเจ้าของ</p>
-                        </div>
-                        <div class="bg-white/10 rounded-2xl p-5 border border-white/15 space-y-2">
-                            <span class="inline-block px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 text-xs font-bold">ขั้นตอนที่ 3</span>
-                            <h3 class="font-bold text-base">แจ้งลบเนื้อหา / แจ้งเหตุ</h3>
-                            <p class="text-xs sm:text-sm text-slate-200">ยื่นคำร้องแจ้งละเมิดลิขสิทธิ์ต่อแพลตฟอร์มที่เผยแพร่งาน (DMCA Takedown) หรือแจ้งเจ้าหน้าที่คุ้มครองข้อมูล (DPO) หากเป็นข้อมูลส่วนบุคคล</p>
-                        </div>
-                    </div>
-                </div>
+                <!-- ส่วนแสดงเนื้อหาเพิ่มเติมที่อาจารย์สร้างขึ้น -->
+                <div id="custom-lessons-security" class="space-y-4"></div>
 
                 <!-- Interactive Actionable Checklist -->
                 <div class="rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
@@ -809,106 +913,117 @@
         <!-- =================================================================== -->
         <section id="page-casestudy" class="page-section hidden fade-in space-y-5 sm:space-y-8">
             <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-                <div class="border-b border-slate-100 pb-5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">การประยุกต์ใช้จริง • Case Study</span>
-                    <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">กรณีศึกษา: ปกนิยาย AI กับข้อพิพาทลิขสิทธิ์ซ้ำซ้อน</h1>
+                <div class="border-b border-slate-100 pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">การประยุกต์ใช้จริง • Case Study</span>
+                        <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">กรณีศึกษา: ปกนิยาย AI กับข้อพิพาทลิขสิทธิ์ซ้ำซ้อน</h1>
+                    </div>
+                    <button onclick="openLessonManager('casestudy')" class="teacher-only hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm border border-amber-300 items-center gap-1.5 self-start">
+                        <i class="fa-solid fa-pen-to-square"></i> แก้ไข / เพิ่มเนื้อหาหน้านี้
+                    </button>
                 </div>
 
-                <!-- เหตุการณ์จำลอง -->
-                <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-6 space-y-3">
-                    <h2 class="text-lg font-bold text-amber-950 flex items-center gap-2">
-                        <i class="fa-solid fa-book-open-reader text-amber-600"></i> เหตุการณ์จำลอง (Scenario)
-                    </h2>
-                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
-                        "แพรว" นักศึกษาฟรีแลนซ์ รับจ้างออกแบบปกนิยายออนไลน์ให้นักเขียนชื่อ "คุณเอ" โดยแพรวนำเนื้อเรื่องย่อของนิยายไปป้อนเป็นคำสั่ง (Prompt) ใน AI สร้างภาพตัวละครหลักออกมา จากนั้นแพรวนำภาพที่ได้มาพิมพ์ชื่อเรื่องวางทับลงไปเล็กน้อย แล้วส่งมอบให้คุณเอโดย <strong>ไม่ได้แจ้งว่าใช้ AI สร้างภาพ</strong>
-                    </p>
-                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
-                        หนึ่งเดือนต่อมา มีนักเขียนอีกคนใช้ AI เจนภาพตัวละครที่หน้าตาและชุดคล้ายกันมากไปทำปกนิยายวางขายในแพลตฟอร์มเดียวกัน คุณเอจึงโกรธมากและขู่จะฟ้องแพรวฐานนำภาพที่ขายให้ตนไปแล้วไปขายซ้ำให้คนอื่น!
-                    </p>
-                </div>
+                <div id="lesson-body-casestudy" class="space-y-6">
+                    <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-6 space-y-3">
+                        <h2 class="text-lg font-bold text-amber-950 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open-reader text-amber-600"></i> เหตุการณ์จำลอง (Scenario)
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                            "แพรว" นักศึกษาฟรีแลนซ์ รับจ้างออกแบบปกนิยายออนไลน์ให้นักเขียนชื่อ "คุณเอ" โดยแพรวนำเนื้อเรื่องย่อของนิยายไปป้อนเป็นคำสั่ง (Prompt) ใน AI สร้างภาพตัวละครหลักออกมา จากนั้นแพรวนำภาพที่ได้มาพิมพ์ชื่อเรื่องวางทับลงไปเล็กน้อย แล้วส่งมอบให้คุณเอโดย <strong>ไม่ได้แจ้งว่าใช้ AI สร้างภาพ</strong>
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                            หนึ่งเดือนต่อมา มีนักเขียนอีกคนใช้ AI เจนภาพตัวละครที่หน้าตาและชุดคล้ายกันมากไปทำปกนิยายวางขายในแพลตฟอร์มเดียวกัน คุณเอจึงโกรธมากและขู่จะฟ้องแพรวฐานนำภาพที่ขายให้ตนไปแล้วไปขายซ้ำให้คนอื่น!
+                        </p>
+                    </div>
 
-                <!-- บริบท ผู้เกี่ยวข้อง และจุดตัดสินใจ -->
-                <div class="grid md:grid-cols-3 gap-4">
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                        <span class="text-xs font-bold text-blue-700 uppercase">1. บริบทของเหตุการณ์</span>
-                        <p class="text-sm text-slate-700">การรับจ้างออกแบบเชิงพาณิชย์ในตลาดออนไลน์ ซึ่งผู้ว่าจ้างคาดหวังว่าจะได้งานออกแบบที่มีเอกลักษณ์และลิขสิทธิ์เฉพาะตัว</p>
-                    </div>
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                        <span class="text-xs font-bold text-blue-700 uppercase">2. ผู้เกี่ยวข้อง (Stakeholders)</span>
-                        <p class="text-sm text-slate-700">แพรว (ฟรีแลนซ์ผู้รับจ้าง), คุณเอ (นักเขียนผู้ว่าจ้าง), แพลตฟอร์ม AI และนักเขียนบุคคลที่สาม</p>
-                    </div>
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                        <span class="text-xs font-bold text-blue-700 uppercase">3. จุดตัดสินใจ (Decision Point)</span>
-                        <p class="text-sm text-slate-700">แพรวควรปฏิเสธความรับผิดชอบและยืนยันว่าตนเจนภาพนี้ก่อน หรือยอมรับข้อเท็จจริงและเสนอแนวทางแก้ไขงานใหม่?</p>
-                    </div>
-                </div>
-
-                <!-- วิเคราะห์เหตุการณ์ครบ 3 มิติ -->
-                <div class="space-y-4">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">วิเคราะห์เหตุการณ์ครบทั้ง 3 มิติ</h2>
-                    <div class="grid md:grid-cols-3 gap-5">
-                        <div class="p-5 rounded-2xl border border-blue-200 bg-blue-50/40 space-y-2">
-                            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-800">
-                                <i class="fa-solid fa-gavel"></i> 1. มิติกฎหมายดิจิทัล
-                            </span>
-                            <p class="text-sm text-slate-700 leading-relaxed">
-                                ภาพตัวละครที่สร้างจาก AI ล้วนๆ <strong>ไม่มีลิขสิทธิ์</strong> ตาม พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 (มาตรา 4 และ 8) แพรวและคุณเอจึงไม่มีสิทธิ์ผูกขาดภาพตัวละครนี้ และไม่สามารถฟ้องห้ามนักเขียนคนอื่นใช้ภาพที่คล้ายกันได้ (แพรวมีลิขสิทธิ์เฉพาะการจัดวางตัวอักษรชื่อเรื่องเท่านั้น)
-                            </p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <span class="text-xs font-bold text-blue-700 uppercase">1. บริบทของเหตุการณ์</span>
+                            <p class="text-sm text-slate-700">การรับจ้างออกแบบเชิงพาณิชย์ในตลาดออนไลน์ ซึ่งผู้ว่าจ้างคาดหวังว่าจะได้งานออกแบบที่มีเอกลักษณ์และลิขสิทธิ์เฉพาะตัว</p>
                         </div>
-                        <div class="p-5 rounded-2xl border border-purple-200 bg-purple-50/40 space-y-2">
-                            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-purple-800">
-                                <i class="fa-solid fa-hand-holding-heart"></i> 2. มิติจริยธรรมดิจิทัล
-                            </span>
-                            <p class="text-sm text-slate-700 leading-relaxed">
-                                แพรวขาดความโปร่งใสในการแจ้งคุณเอตั้งแต่แรกว่าใช้ AI สร้างภาพหลัก ทำให้ผู้ว่าจ้างเข้าใจผิดคิดว่าเป็นงานวาดมือที่มีลิขสิทธิ์เฉพาะตัว ส่งผลกระทบต่อความเชื่อมั่นและชื่อเสียงในฐานะนักออกแบบ
-                            </p>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <span class="text-xs font-bold text-blue-700 uppercase">2. ผู้เกี่ยวข้อง (Stakeholders)</span>
+                            <p class="text-sm text-slate-700">แพรว (ฟรีแลนซ์ผู้รับจ้าง), คุณเอ (นักเขียนผู้ว่าจ้าง), แพลตฟอร์ม AI และนักเขียนบุคคลที่สาม</p>
                         </div>
-                        <div class="p-5 rounded-2xl border border-teal-200 bg-teal-50/40 space-y-2">
-                            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-teal-800">
-                                <i class="fa-solid fa-shield-halved"></i> 3. มิติความปลอดภัยดิจิทัล
-                            </span>
-                            <p class="text-sm text-slate-700 leading-relaxed">
-                                การนำเนื้อเรื่องย่อของลูกค้าที่ยังไม่เผยแพร่ไปป้อนใน AI สาธารณะโดยไม่ปิดการเก็บข้อมูลเทรน อาจทำให้พล็อตนิยายหรือข้อมูลลับของลูกค้ารั่วไหลเข้าสู่ฐานข้อมูลของระบบได้
-                            </p>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                            <span class="text-xs font-bold text-blue-700 uppercase">3. จุดตัดสินใจ (Decision Point)</span>
+                            <p class="text-sm text-slate-700">แพรวควรปฏิเสธความรับผิดชอบและยืนยันว่าตนเจนภาพนี้ก่อน หรือยอมรับข้อเท็จจริงและเสนอแนวทางแก้ไขงานใหม่?</p>
                         </div>
                     </div>
+
+                    <div class="space-y-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">วิเคราะห์เหตุการณ์ครบทั้ง 3 มิติ</h2>
+                        <div class="grid md:grid-cols-3 gap-5">
+                            <div class="p-5 rounded-2xl border border-blue-200 bg-blue-50/40 space-y-2">
+                                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-800">
+                                    <i class="fa-solid fa-gavel"></i> 1. มิติกฎหมายดิจิทัล
+                                </span>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    ภาพตัวละครที่สร้างจาก AI ล้วนๆ <strong>ไม่มีลิขสิทธิ์</strong> ตาม พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 (มาตรา 4 และ 8) แพรวและคุณเอจึงไม่มีสิทธิ์ผูกขาดภาพตัวละครนี้ และไม่สามารถฟ้องห้ามนักเขียนคนอื่นใช้ภาพที่คล้ายกันได้ (แพรวมีลิขสิทธิ์เฉพาะการจัดวางตัวอักษรชื่อเรื่องเท่านั้น)
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl border border-purple-200 bg-purple-50/40 space-y-2">
+                                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-purple-800">
+                                    <i class="fa-solid fa-hand-holding-heart"></i> 2. มิติจริยธรรมดิจิทัล
+                                </span>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    แพรวขาดความโปร่งใสในการแจ้งคุณเอตั้งแต่แรกว่าใช้ AI สร้างภาพหลัก ทำให้ผู้ว่าจ้างเข้าใจผิดคิดว่าเป็นงานวาดมือที่มีลิขสิทธิ์เฉพาะตัว ส่งผลกระทบต่อความเชื่อมั่นและชื่อเสียงในฐานะนักออกแบบ
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl border border-teal-200 bg-teal-50/40 space-y-2">
+                                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-teal-800">
+                                    <i class="fa-solid fa-shield-halved"></i> 3. มิติความปลอดภัยดิจิทัล
+                                </span>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    การนำเนื้อเรื่องย่อของลูกค้าที่ยังไม่เผยแพร่ไปป้อนใน AI สาธารณะโดยไม่ปิดการเก็บข้อมูลเทรน อาจทำให้พล็อตนิยายหรือข้อมูลลับของลูกค้ารั่วไหลเข้าสู่ฐานข้อมูลของระบบได้
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-emerald-900 text-white p-4 sm:p-8 space-y-3">
+                        <h2 class="text-xl font-bold flex items-center gap-2 text-emerald-300">
+                            <i class="fa-solid fa-circle-check"></i> แนวทางรับมือที่เหมาะสมและเหตุผลประกอบ
+                        </h2>
+                        <p class="text-sm sm:text-base text-emerald-50 leading-relaxed">
+                            <strong>วิธีรับมือ:</strong> แพรวควร <strong>ชี้แจงข้อเท็จจริงทางกฎหมายให้คุณเอเข้าใจอย่างตรงไปตรงมา</strong> ว่าตนเองไม่ได้นำภาพไปขายซ้ำ แต่เกิดจากธรรมชาติของ AI ที่สร้างภาพไม่มีลิขสิทธิ์และสุ่มผลลัพธ์คล้ายกันได้ จากนั้นแพรวควร <strong>แสดงความรับผิดชอบโดยเสนอวาดปรับแก้ตัวละครบนปกนิยายใหม่ด้วยฝีมือตนเอง (Human-made)</strong> และทำข้อตกลงเรื่องการใช้ AI ให้ชัดเจนในใบเสนอราคาครั้งต่อไป
+                        </p>
+                        <p class="text-xs sm:text-sm text-emerald-200">
+                            <strong>เหตุผล:</strong> การวาดปรับแก้ใหม่ด้วยฝีมือมนุษย์จะทำให้ปกนิยายชิ้นใหม่ได้รับความคุ้มครองตาม พ.ร.บ. ลิขสิทธิ์ฯ อย่างแท้จริง ช่วยยุติข้อพิพาททางกฎหมาย และรักษาความสัมพันธ์อันดีกับลูกค้าในระยะยาว
+                        </p>
+                    </div>
                 </div>
 
-                <!-- วิธีรับมือพร้อมเหตุผล -->
-                <div class="rounded-2xl bg-emerald-900 text-white p-4 sm:p-8 space-y-3">
-                    <h2 class="text-xl font-bold flex items-center gap-2 text-emerald-300">
-                        <i class="fa-solid fa-circle-check"></i> แนวทางรับมือที่เหมาะสมและเหตุผลประกอบ
-                    </h2>
-                    <p class="text-sm sm:text-base text-emerald-50 leading-relaxed">
-                        <strong>วิธีรับมือ:</strong> แพรวควร <strong>ชี้แจงข้อเท็จจริงทางกฎหมายให้คุณเอเข้าใจอย่างตรงไปตรงมา</strong> ว่าตนเองไม่ได้นำภาพไปขายซ้ำ แต่เกิดจากธรรมชาติของ AI ที่สร้างภาพไม่มีลิขสิทธิ์และสุ่มผลลัพธ์คล้ายกันได้ จากนั้นแพรวควร <strong>แสดงความรับผิดชอบโดยเสนอวาดปรับแก้ตัวละครบนปกนิยายใหม่ด้วยฝีมือตนเอง (Human-made)</strong> และทำข้อตกลงเรื่องการใช้ AI ให้ชัดเจนในใบเสนอราคาครั้งต่อไป
-                    </p>
-                    <p class="text-xs sm:text-sm text-emerald-200">
-                        <strong>เหตุผล:</strong> การวาดปรับแก้ใหม่ด้วยฝีมือมนุษย์จะทำให้ปกนิยายชิ้นใหม่ได้รับความคุ้มครองตาม พ.ร.บ. ลิขสิทธิ์ฯ อย่างแท้จริง ช่วยยุติข้อพิพาททางกฎหมาย และรักษาความสัมพันธ์อันดีกับลูกค้าในระยะยาว
-                    </p>
-                </div>
+                <!-- ส่วนแสดงเนื้อหาเพิ่มเติมที่อาจารย์สร้างขึ้น -->
+                <div id="custom-lessons-casestudy" class="space-y-4"></div>
             </div>
         </section>
 
         <!-- =================================================================== -->
-        <!-- หน้า 6: แบบทดสอบ (Quiz) -->
+        <!-- หน้า 6: แบบทดสอบ (Quiz - รองรับทั้งข้อช้อยและข้อเขียน) -->
         <!-- =================================================================== -->
         <section id="page-quiz" class="page-section hidden fade-in space-y-5 sm:space-y-8">
             <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-6">
                 <div class="border-b border-slate-100 pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">แบบทดสอบวัดความเข้าใจ • Quiz</span>
-                        <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">ทดสอบความรู้เรื่องลิขสิทธิ์และจริยธรรม AI (5 ข้อ)</h1>
-                        <p class="text-sm text-slate-500 mt-1">เลือกคำตอบที่ถูกต้องที่สุดให้ครบทั้ง 5 ข้อ แล้วกดปุ่ม "ส่งคำตอบและตรวจคะแนน"</p>
+                        <h1 id="quiz-main-heading" class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">ทดสอบความรู้เรื่องลิขสิทธิ์และจริยธรรม AI</h1>
+                        <p id="quiz-sub-heading" class="text-sm text-slate-500 mt-1">ตอบคำถามให้ครบทุกข้อ แล้วกดปุ่ม "ส่งคำตอบและตรวจคะแนน"</p>
                     </div>
-                    <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium self-start transition-colors">
-                        <i class="fa-solid fa-rotate-right"></i> เริ่มทำใหม่
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2 self-start">
+                        <button onclick="openQuizManager()" class="teacher-only hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm border border-amber-300 items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i> จัดการข้อสอบ (ช้อย/เขียน)
+                        </button>
+                        <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium transition-colors">
+                            <i class="fa-solid fa-rotate-right"></i> เริ่มทำใหม่
+                        </button>
+                    </div>
                 </div>
 
-                <!-- กล่องแสดงผลคะแนน (ซ่อนไว้จนกว่าจะกดส่งคำตอบ) -->
+                <!-- กล่องแสดงผลคะแนน -->
                 <div id="quiz-result-banner" class="hidden rounded-2xl p-6 border transition-all"></div>
 
-                <!-- รายการคำถาม 5 ข้อ (สร้างด้วย JS เพื่อความสะอาดและแม่นยำ) -->
+                <!-- รายการคำถาม (สร้างด้วย JS รองรับทั้งปรนัยและอัตนัย) -->
                 <div id="quiz-container" class="space-y-6"></div>
 
                 <!-- ปุ่มส่งคำตอบ -->
@@ -917,7 +1032,7 @@
                         <i class="fa-solid fa-check-to-slot"></i> ส่งคำตอบและตรวจคะแนน
                     </button>
                     <span id="quiz-warning" class="hidden text-sm text-rose-600 font-medium">
-                        <i class="fa-solid fa-circle-exclamation"></i> กรุณาตอบคำถามให้ครบทั้ง 5 ข้อก่อนกดส่งคำตอบครับ
+                        <i class="fa-solid fa-circle-exclamation"></i> กรุณาตอบคำถามให้ครบทุกข้อก่อนกดส่งคำตอบครับ
                     </span>
                 </div>
             </div>
@@ -933,7 +1048,7 @@
                     <h1 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1 leading-snug">แหล่งอ้างอิงทางวิชาการและผู้จัดทำโครงการ</h1>
                 </div>
 
-                <!-- รายการแหล่งอ้างอิง 5 แหล่ง (มีแหล่งทางการของหน่วยงานรัฐครบถ้วน) -->
+                <!-- รายการแหล่งอ้างอิง 5 แหล่ง -->
                 <div class="space-y-4">
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
                         <i class="fa-solid fa-book-bookmark text-blue-600"></i> เอกสารและแหล่งข้อมูลอ้างอิง (References)
@@ -1026,13 +1141,34 @@
             </div>
         </section>
 
-        <!-- หน้าแดชบอร์ด (แยกตามบทบาท) -->
+        <!-- =================================================================== -->
+        <!-- หน้าแดชบอร์ด & ระบบจัดการเนื้อหา/ข้อสอบสำหรับอาจารย์ -->
+        <!-- =================================================================== -->
         <section id="page-dashboard" class="page-section hidden fade-in space-y-5">
             <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-5">
-                <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
-                    <h1 id="dash-title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h1>
-                    <button onclick="loadDashboard()" class="shrink-0 px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-rotate-right"></i> รีเฟรช</button>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h1 id="dash-title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h1>
+                        <p id="dash-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+                    </div>
+                    <button onclick="loadDashboard()" class="shrink-0 px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-right"></i> รีเฟรช
+                    </button>
                 </div>
+
+                <!-- แท็บเมนูของอาจารย์ (คะแนนนักศึกษา / จัดการบทเรียน / จัดการข้อสอบ) -->
+                <div id="teacher-tabs" class="hidden flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                    <button onclick="switchTeacherTab('scores')" data-ttab="scores" class="ttab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-column"></i> ผลคะแนนนักศึกษา
+                    </button>
+                    <button onclick="switchTeacherTab('lessons')" data-ttab="lessons" class="ttab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open"></i> แก้ไข / เพิ่มเนื้อหาบทเรียน
+                    </button>
+                    <button onclick="switchTeacherTab('quiz')" data-ttab="quiz" class="ttab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check"></i> จัดการข้อสอบ (ช้อย / ข้อเขียน)
+                    </button>
+                </div>
+
                 <div id="dash-body" class="space-y-4"></div>
             </div>
         </section>
@@ -1059,8 +1195,36 @@
         </div>
     </footer>
 
-    <!-- สคริปต์ควบคุมการเปลี่ยนหน้า เครื่องมือ AI เช็กลิสต์ และระบบแบบทดสอบ -->
+    <!-- สคริปต์ควบคุมการทำงานทั้งหมด -->
     <script>
+        // =========================================================================
+        // 0. ระบบปรับธีม สว่าง / มืด (Theme Switcher)
+        // =========================================================================
+        const THEME_KEY = 'arc_theme';
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-xs text-amber-400' : 'fa-solid fa-moon text-xs';
+            if (label) label.textContent = isDark ? 'ธีมสว่าง' : 'ธีมมืด';
+        }
+        function toggleTheme() {
+            const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+            applyTheme(next);
+            showToast(next === 'dark' ? 'เปลี่ยนเป็นธีมมืดแล้ว' : 'เปลี่ยนเป็นธีมสว่างแล้ว', next === 'dark' ? '🌙' : '☀️');
+        }
+        (function initTheme() {
+            let saved = 'light';
+            try {
+                saved = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            } catch (e) {}
+            applyTheme(saved);
+        })();
+
         // ฟังก์ชันแสดงการแจ้งเตือนแบบนุ่มนวล (แทน alert)
         function showToast(message, icon = '✅') {
             const toast = document.getElementById('toast-notification');
@@ -1075,19 +1239,16 @@
             }, 3000);
         }
 
-        // ทางลัดเลื่อนไปยังส่วนเครื่องมือ AI ในหน้าแรก
         function goToTools() {
             navigateTo('home');
             setTimeout(() => {
                 const toolsEl = document.getElementById('ai-interactive-tools');
-                if (toolsEl) {
-                    toolsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                if (toolsEl) toolsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 100);
         }
 
         // =========================================================================
-        // 1. ฟังก์ชันตรวจสอบสิทธิ์ผลงาน AI (AI Rights Checker)
+        // 1. เครื่องมือตรวจสอบสิทธิ์ผลงาน AI & สร้างข้อความกำกับผลงาน
         // =========================================================================
         function checkAIRights() {
             const platform = document.getElementById('platform-tier').value;
@@ -1098,59 +1259,45 @@
             let copyrightStatus = "";
             let commercialStatus = "";
             let warning = "";
-            let bgColor = "#f8fafc";
-            let borderColor = "#e2e8f0";
+            let styleClass = "bg-slate-50 border-slate-200";
 
-            // 1. ประเมินความเสี่ยงบุคคลที่สามก่อน
             if (thirdParty === "yes") {
-                bgColor = "#fee2e2";
-                borderColor = "#fca5a5";
+                styleClass = "bg-rose-50 border-rose-300";
                 copyrightStatus = "❌ เสี่ยงละเมิดลิขสิทธิ์ / สิทธิส่วนบุคคล (PDPA)";
                 commercialStatus = "🚫 ไม่แนะนำให้นำไปใช้เชิงพาณิชย์";
                 warning = "การอ้างอิงชื่อศิลปิน ตัวละครดัง หรือใช้ใบหน้าบุคคลจริงโดยไม่ได้รับอนุญาต เสี่ยงถูกฟ้องร้องทั้งทางแพ่งและอาญา";
             } else {
-                // 2. ประเมินสถานะลิขสิทธิ์ (Human Authorship)
                 if (effort === "major_edit") {
                     copyrightStatus = "✅ มีลิขสิทธิ์เฉพาะส่วนที่มนุษย์สร้างสรรค์เพิ่ม (มาตรา 11)";
-                    bgColor = "#dcfce7";
-                    borderColor = "#86efac";
+                    styleClass = "bg-emerald-50 border-emerald-300";
                 } else {
                     copyrightStatus = "⚠️ ไม่มีลิขสิทธิ์ (100% AI / ดัดแปลงเล็กน้อย) - ใครก๊อปไปใช้ต่อก็ฟ้องไม่ได้";
-                    bgColor = "#fef9c3";
-                    borderColor = "#fde047";
+                    styleClass = "bg-amber-50 border-amber-300";
                 }
 
-                // 3. ประเมินสิทธิ์เชิงพาณิชย์ตามแพลตฟอร์ม
                 if (platform === "paid_commercial") {
                     commercialStatus = "✅ นำไปใช้เชิงพาณิชย์ได้ (ตามเงื่อนไขแพ็กเกจเสียเงิน)";
                 } else if (platform === "free_noncommercial") {
                     commercialStatus = "🚫 ห้ามใช้เชิงพาณิชย์ (แพ็กเกจฟรีส่วนใหญ่สงวนสิทธิ์เฉพาะใช้ส่วนตัว)";
-                    bgColor = "#fee2e2";
-                    borderColor = "#fca5a5";
+                    styleClass = "bg-rose-50 border-rose-300";
                 } else {
                     commercialStatus = "⚠️ ใช้ได้จำกัด ควรตรวจสอบ Terms of Service ล่าสุดของแพลตฟอร์มก่อนขาย";
                 }
                 warning = "คำแนะนำ: ควรเก็บประวัติ Prompt และไฟล์ต้นฉบับไว้เป็นหลักฐานเสมอ";
             }
 
-            resultBox.style.display = "block";
-            resultBox.style.backgroundColor = bgColor;
-            resultBox.style.borderColor = borderColor;
+            resultBox.className = `mt-4 p-4 rounded-2xl border fade-in text-sm leading-relaxed ${styleClass}`;
             resultBox.innerHTML = `
                 <p class="mb-2 text-slate-900"><strong>สถานะลิขสิทธิ์:</strong> ${copyrightStatus}</p>
                 <p class="mb-2 text-slate-900"><strong>การใช้งานเชิงพาณิชย์:</strong> ${commercialStatus}</p>
-                <p class="m-0 text-xs text-slate-700 pt-2 border-t border-black/10">${warning}</p>
+                <p class="m-0 text-xs text-slate-700 pt-2 border-t border-slate-200">${warning}</p>
             `;
         }
 
-        // =========================================================================
-        // 2. ฟังก์ชันสร้างข้อความกำกับผลงาน AI (AI Credit) และคัดลอกข้อความ
-        // =========================================================================
         function generateCredit() {
             const tool = document.getElementById('ai-tool-name').value.trim() || "Generative AI";
             const role = document.getElementById('ai-role').value;
-            let thText = "";
-            let enText = "";
+            let thText = "", enText = "";
 
             if (role === "full") {
                 thText = `หมายเหตุ: สื่อประกอบนี้สร้างขึ้นโดยใช้ ${tool}`;
@@ -1163,7 +1310,7 @@
                 enText = `Disclosure: Drafted and edited by the author with ${tool} assistance.`;
             }
 
-            document.getElementById('credit-output-area').style.display = "block";
+            document.getElementById('credit-output-area').classList.remove('hidden');
             document.getElementById('credit-text').value = `${thText}\n${enText}`;
         }
 
@@ -1183,8 +1330,107 @@
         }
 
         // =========================================================================
-        // 3. ระบบบันทึกคะแนนและความคืบหน้าลง LocalStorage
+        // 2. ระบบบันทึกความคืบหน้า & จัดการเนื้อหาบทเรียนโดยอาจารย์
         // =========================================================================
+        const LESSON_OVERRIDES_KEY = 'arc_lesson_overrides_v1';
+        const CUSTOM_BLOCKS_KEY = 'arc_custom_lesson_blocks_v1';
+        const LESSON_PAGES = {
+            law: '2. กฎหมายดิจิทัล',
+            ethics: '3. จริยธรรมดิจิทัล',
+            security: '4. ความปลอดภัยดิจิทัล',
+            casestudy: '5. กรณีศึกษา'
+        };
+        const defaultLessonHTML = {};
+
+        function captureDefaultLessons() {
+            Object.keys(LESSON_PAGES).forEach(pid => {
+                const el = document.getElementById(`lesson-body-${pid}`);
+                if (el && !defaultLessonHTML[pid]) defaultLessonHTML[pid] = el.innerHTML;
+            });
+        }
+
+        function getLessonOverrides() {
+            try { return JSON.parse(localStorage.getItem(LESSON_OVERRIDES_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function setLessonOverrides(obj) {
+            try { localStorage.setItem(LESSON_OVERRIDES_KEY, JSON.stringify(obj)); } catch (e) {}
+        }
+        function getCustomBlocks() {
+            try { return JSON.parse(localStorage.getItem(CUSTOM_BLOCKS_KEY) || '[]'); } catch (e) { return []; }
+        }
+        function setCustomBlocks(arr) {
+            try { localStorage.setItem(CUSTOM_BLOCKS_KEY, JSON.stringify(arr)); } catch (e) {}
+        }
+
+        function applyAllLessonCustomizations() {
+            captureDefaultLessons();
+            const overrides = getLessonOverrides();
+            const blocks = getCustomBlocks();
+
+            Object.keys(LESSON_PAGES).forEach(pid => {
+                const bodyEl = document.getElementById(`lesson-body-${pid}`);
+                if (bodyEl && overrides[pid]) {
+                    bodyEl.innerHTML = overrides[pid];
+                } else if (bodyEl && defaultLessonHTML[pid]) {
+                    bodyEl.innerHTML = defaultLessonHTML[pid];
+                }
+
+                const customBox = document.getElementById(`custom-lessons-${pid}`);
+                if (customBox) {
+                    const pageBlocks = blocks.filter(b => b.page === pid);
+                    customBox.innerHTML = pageBlocks.map(b => `
+                        <div class="p-5 sm:p-6 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2 relative">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold">
+                                    <i class="fa-solid fa-chalkboard-user"></i> เนื้อหาเสริมจากอาจารย์
+                                </span>
+                                ${currentUser && currentUser.role === 'teacher' ? `
+                                    <button onclick="deleteCustomBlock('${b.id}')" class="text-xs text-rose-600 hover:underline font-medium">
+                                        <i class="fa-solid fa-trash"></i> ลบหัวข้อนี้
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">${esc(b.title)}</h3>
+                            <div class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">${esc(b.content)}</div>
+                        </div>
+                    `).join('');
+                }
+            });
+        }
+
+        function addCustomBlock(page, title, content) {
+            const blocks = getCustomBlocks();
+            blocks.push({ id: 'blk_' + Date.now(), page, title, content });
+            setCustomBlocks(blocks);
+            applyAllLessonCustomizations();
+            showToast('เพิ่มหัวข้อเนื้อหาใหม่เรียบร้อยแล้ว', '📚');
+        }
+
+        function deleteCustomBlock(id) {
+            const blocks = getCustomBlocks().filter(b => b.id !== id);
+            setCustomBlocks(blocks);
+            applyAllLessonCustomizations();
+            if (currentTeacherTab === 'lessons') loadDashboard();
+            showToast('ลบหัวข้อเสริมแล้ว', '🗑️');
+        }
+
+        function saveLessonOverride(page, html) {
+            const overrides = getLessonOverrides();
+            overrides[page] = html;
+            setLessonOverrides(overrides);
+            applyAllLessonCustomizations();
+            showToast('บันทึกการแก้ไขเนื้อหาบทเรียนแล้ว', '✅');
+        }
+
+        function resetLessonOverride(page) {
+            const overrides = getLessonOverrides();
+            delete overrides[page];
+            setLessonOverrides(overrides);
+            applyAllLessonCustomizations();
+            if (currentTeacherTab === 'lessons') loadDashboard();
+            showToast('คืนค่าเนื้อหาต้นฉบับของหน้านี้แล้ว', '↩️');
+        }
+
         function recordCompletedModule(pageId) {
             const trackableModules = ['law', 'ethics', 'security'];
             if (!trackableModules.includes(pageId)) return;
@@ -1206,15 +1452,13 @@
                 const completed = rawModules ? JSON.parse(rawModules) : [];
                 const count = Array.isArray(completed) ? completed.length : 0;
                 const modBadge = document.getElementById('local-modules-badge');
-                if (modBadge) {
-                    modBadge.textContent = `บทเรียนที่อ่านแล้ว: ${count} / 3 มิติ`;
-                }
+                if (modBadge) modBadge.textContent = `บทเรียนที่อ่านแล้ว: ${count} / 3 มิติ`;
 
                 const savedScore = localStorage.getItem('ai_rights_quiz_score');
                 const scoreBadge = document.getElementById('local-score-badge');
                 if (scoreBadge) {
                     scoreBadge.textContent = savedScore !== null
-                        ? `คะแนนแบบทดสอบล่าสุด: ${savedScore} / 5 คะแนน`
+                        ? `คะแนนแบบทดสอบล่าสุด: ${savedScore} คะแนน`
                         : 'คะแนนแบบทดสอบล่าสุด: ยังไม่มีข้อมูล';
                 }
             } catch (e) {}
@@ -1233,23 +1477,17 @@
 
         let currentPageIndex = 0;
 
-        // ฟังก์ชันสลับหน้าเว็บไซต์
         function navigateToBase(pageId) {
             const index = pages.findIndex(p => p.id === pageId);
             if (index === -1) return;
             currentPageIndex = index;
 
-            // บันทึกความคืบหน้าบทเรียนลง LocalStorage เมื่อเปิดอ่าน law, ethics, security
             recordCompletedModule(pageId);
 
-            // ซ่อนทุกหน้าและแสดงเฉพาะหน้าที่เลือก
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
             const activeSection = document.getElementById(`page-${pageId}`);
-            if (activeSection) {
-                activeSection.classList.remove('hidden');
-            }
+            if (activeSection) activeSection.classList.remove('hidden');
 
-            // อัปเดตสถานะปุ่มเมนูด้านบน
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.nav === pageId) {
                     btn.classList.add('tab-active');
@@ -1260,13 +1498,11 @@
                 }
             });
 
-            // อัปเดตตัวบอกเลขหน้าและปุ่มก่อนหน้า/ถัดไป
-            document.getElementById('mobile-page-badge').textContent = `หน้า ${index + 1} / ${pages.length}`;
+            document.getElementById('mobile-page-badge').textContent = `${index + 1} / ${pages.length}`;
             document.getElementById('footer-page-indicator').textContent = `หน้า ${index + 1} จาก ${pages.length} : ${pages[index].title}`;
             document.getElementById('prev-page-btn').disabled = (index === 0);
             document.getElementById('next-page-btn').disabled = (index === pages.length - 1);
 
-            // เลื่อนแถบเมนูให้ปุ่มที่เลือกอยู่กลางจอ (มือถือ)
             const nav = document.getElementById('main-nav');
             const activeBtn = nav.querySelector(`[data-nav="${pageId}"]`);
             if (nav && activeBtn) {
@@ -1274,23 +1510,16 @@
                 nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
             }
 
-            // เลื่อนกลับขึ้นด้านบนสุดอย่างนุ่มนวล
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function prevPage() {
-            if (currentPageIndex > 0) {
-                navigateTo(pages[currentPageIndex - 1].id);
-            }
+            if (currentPageIndex > 0) navigateTo(pages[currentPageIndex - 1].id);
         }
-
         function nextPage() {
-            if (currentPageIndex < pages.length - 1) {
-                navigateTo(pages[currentPageIndex + 1].id);
-            }
+            if (currentPageIndex < pages.length - 1) navigateTo(pages[currentPageIndex + 1].id);
         }
 
-        // ฟังก์ชันอัปเดตสถานะ Checklist ในหน้าความปลอดภัย
         function updateChecklist() {
             const checkboxes = document.querySelectorAll('.sec-check');
             const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
@@ -1305,11 +1534,16 @@
             }
         }
 
-        // ข้อมูลคำถามแบบทดสอบ 5 ข้อ ครอบคลุม 3 มิติ + สถานการณ์จำลอง
-        const quizData = [
+        // =========================================================================
+        // 3. ระบบข้อสอบแบบปรับแต่งได้ (รองรับทั้งข้อช้อย MCQ และข้อเขียน Written)
+        // =========================================================================
+        const QUIZ_STORAGE_KEY = 'arc_custom_quiz_v1';
+        const DEFAULT_QUIZ_DATA = [
             {
+                id: 'q1',
+                type: 'mcq',
                 category: 'มิติกฎหมายดิจิทัล',
-                question: '1. ตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 ใครคือผู้ที่มีสิทธิ์เป็น "ผู้สร้างสรรค์" และได้รับความคุ้มครองลิขสิทธิ์?',
+                question: 'ตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 ใครคือผู้ที่มีสิทธิ์เป็น "ผู้สร้างสรรค์" และได้รับความคุ้มครองลิขสิทธิ์?',
                 options: [
                     'โปรแกรม AI ที่ประมวลผลและสร้างภาพออกมา',
                     'มนุษย์ที่มีส่วนร่วมออกแบบและสร้างสรรค์ผลงานอย่างมีนัยสำคัญ',
@@ -1320,8 +1554,10 @@
                 explanation: 'ตามมาตรา 4 และ มาตรา 8 ของ พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 และแนวทางของกรมทรัพย์สินทางปัญญา กฎหมายคุ้มครองเฉพาะงานที่เกิดจากการสร้างสรรค์ของ "มนุษย์" (Human Authorship) เท่านั้น'
             },
             {
+                id: 'q2',
+                type: 'mcq',
                 category: 'มิติกฎหมายและเงื่อนไขแพลตฟอร์ม',
-                question: '2. ข้อใดกล่าวถูกต้องเกี่ยวกับผลงานที่สร้างจาก AI 100% (พิมพ์แค่คำสั่ง Prompt สั้นๆ แล้วนำไปใช้ทันที)?',
+                question: 'ข้อใดกล่าวถูกต้องเกี่ยวกับผลงานที่สร้างจาก AI 100% (พิมพ์แค่คำสั่ง Prompt สั้นๆ แล้วนำไปใช้ทันที)?',
                 options: [
                     'ผู้พิมพ์ Prompt สามารถจดแจ้งลิขสิทธิ์และฟ้องร้องคนที่นำภาพไปใช้ต่อได้ทันที',
                     'หากแพลตฟอร์มอนุญาตให้ใช้เชิงพาณิชย์ แปลว่าภาพนั้นมีลิขสิทธิ์ตามกฎหมายไทยทันที',
@@ -1332,8 +1568,10 @@
                 explanation: 'เงื่อนไขการใช้เชิงพาณิชย์ (Commercial Use) เป็นเพียงข้อตกลงอนุญาตจากแพลตฟอร์ม ไม่ได้ทำให้เกิดลิขสิทธิ์ตามกฎหมาย งาน AI ล้วนๆ จึงไม่มีลิขสิทธิ์ผูกขาด'
             },
             {
+                id: 'q3',
+                type: 'mcq',
                 category: 'มิติจริยธรรมดิจิทัล',
-                question: '3. การพิมพ์ชื่อศิลปินที่ยังมีชีวิตอยู่ลงในคำสั่ง Prompt เพื่อเลียนแบบลายเส้นเฉพาะตัวมาทำสินค้าขาย ส่งผลกระทบด้านจริยธรรมอย่างไร?',
+                question: 'การพิมพ์ชื่อศิลปินที่ยังมีชีวิตอยู่ลงในคำสั่ง Prompt เพื่อเลียนแบบลายเส้นเฉพาะตัวมาทำสินค้าขาย ส่งผลกระทบด้านจริยธรรมอย่างไร?',
                 options: [
                     'ช่วยเพิ่มยอดขายให้ศิลปินเจ้าของลายเส้นโดยตรง',
                     'เป็นการลดทอนคุณค่าและโอกาสทางรายได้ของศิลปินต้นแบบ รวมถึงทำลายความน่าเชื่อถือทางวิชาชีพ',
@@ -1344,8 +1582,10 @@
                 explanation: 'แม้กฎหมายจะไม่คุ้มครองสไตล์หรือลายเส้น แต่การจงใจลอกเลียนเอกลักษณ์ของศิลปินที่มีชีวิตอยู่เพื่อแข่งขันทางการค้าเป็นการเอาเปรียบเจ้าของผลงานต้นแบบและผิดหลักจริยธรรม'
             },
             {
+                id: 'q4',
+                type: 'mcq',
                 category: 'มิติความปลอดภัยดิจิทัล',
-                question: '4. หากพนักงานบริษัทต้องการใช้ AI ช่วยสรุปรายงานการประชุมที่มีความลับทางธุรกิจและรายชื่อลูกค้า ควรปฏิบัติอย่างไรเพื่อความปลอดภัย?',
+                question: 'หากพนักงานบริษัทต้องการใช้ AI ช่วยสรุปรายงานการประชุมที่มีความลับทางธุรกิจและรายชื่อลูกค้า ควรปฏิบัติอย่างไรเพื่อความปลอดภัย?',
                 options: [
                     'คัดลอกข้อมูลทั้งหมดวางลงใน AI สาธารณะทันทีเพื่อความรวดเร็ว',
                     'หลีกเลี่ยงการป้อนข้อมูลลับและข้อมูลส่วนบุคคลลงใน AI สาธารณะ และปิดการอนุญาตนำข้อมูลไปฝึกฝนโมเดล (Opt-out)',
@@ -1356,8 +1596,10 @@
                 explanation: 'การป้อนข้อมูลลับหรือข้อมูลส่วนบุคคลลงใน AI สาธารณะมีความเสี่ยงที่ข้อมูลจะรั่วไหลเข้าสู่ฐานข้อมูลฝึกฝนโมเดล (Data Leakage) และอาจละเมิดกฎหมาย PDPA'
             },
             {
+                id: 'q5',
+                type: 'mcq',
                 category: 'คำถามจากสถานการณ์จำลอง',
-                question: '5. [สถานการณ์] "เมย์" ใช้ AI สร้างภาพตัวละคร 1 ภาพ แล้วนำมาวาดทับ ปรับแก้รายละเอียด ลงสีใหม่ และจัดองค์ประกอบฉากหลังเพิ่มเติมด้วยตนเองจนสวยงาม เมย์จะได้รับความคุ้มครองทางลิขสิทธิ์อย่างไร?',
+                question: '[สถานการณ์] "เมย์" ใช้ AI สร้างภาพตัวละคร 1 ภาพ แล้วนำมาวาดทับ ปรับแก้รายละเอียด ลงสีใหม่ และจัดองค์ประกอบฉากหลังเพิ่มเติมด้วยตนเองจนสวยงาม เมย์จะได้รับความคุ้มครองทางลิขสิทธิ์อย่างไร?',
                 options: [
                     'ไม่ได้รับความคุ้มครองเลย เพราะมีจุดเริ่มต้นมาจาก AI',
                     'ได้รับความคุ้มครองลิขสิทธิ์ในภาพทั้งหมดรวมถึงภาพ AI ตั้งต้นด้วย',
@@ -1369,40 +1611,86 @@
             }
         ];
 
-        // สร้างหน้าตาข้อสอบทั้งหมด
-        function renderQuiz() {
-            const container = document.getElementById('quiz-container');
-            container.innerHTML = quizData.map((item, qIndex) => `
-                <div id="q-card-${qIndex}" class="p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-4">
-                    <div class="space-y-1">
-                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-semibold">${item.category}</span>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">${item.question}</h3>
-                    </div>
-                    <div class="space-y-2.5">
-                        ${item.options.map((opt, oIndex) => `
-                            <label id="opt-label-${qIndex}-${oIndex}" class="flex items-start gap-3 p-3.5 sm:p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 cursor-pointer transition-all text-sm sm:text-base">
-                                <input type="radio" name="question-${qIndex}" value="${oIndex}" class="mt-0.5 w-5 h-5 text-blue-600">
-                                <span class="text-slate-800">${opt}</span>
-                            </label>
-                        `).join('')}
-                    </div>
-                    <div id="explanation-${qIndex}" class="hidden p-4 rounded-xl text-sm leading-relaxed"></div>
-                </div>
-            `).join('');
+        function getQuizData() {
+            try {
+                const raw = localStorage.getItem(QUIZ_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_QUIZ_DATA));
         }
 
-        // ตรวจคำตอบและแสดงผลคะแนน
+        function setQuizData(list) {
+            try { localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+
+        let quizData = getQuizData();
+
+        function renderQuiz() {
+            quizData = getQuizData();
+            const container = document.getElementById('quiz-container');
+            const heading = document.getElementById('quiz-main-heading');
+            const sub = document.getElementById('quiz-sub-heading');
+            if (heading) heading.textContent = `ทดสอบความรู้เรื่องลิขสิทธิ์และจริยธรรม AI (${quizData.length} ข้อ)`;
+            if (sub) sub.textContent = `เลือกคำตอบหรือพิมพ์คำตอบให้ครบทั้ง ${quizData.length} ข้อ แล้วกดปุ่ม "ส่งคำตอบและตรวจคะแนน"`;
+
+            container.innerHTML = quizData.map((item, qIndex) => {
+                const isWritten = item.type === 'written';
+                const badgeText = isWritten ? 'ข้อเขียน (อัตนัย)' : 'ข้อช้อย (ปรนัย)';
+                const badgeClass = isWritten ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800';
+
+                let answerArea = '';
+                if (isWritten) {
+                    answerArea = `
+                        <div class="space-y-2">
+                            <textarea id="written-ans-${qIndex}" rows="3" placeholder="พิมพ์คำตอบของนักศึกษาที่นี่..." class="w-full p-3.5 rounded-xl border border-slate-300 bg-white text-sm sm:text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            ${item.keywords && item.keywords.length ? `<p class="text-xs text-slate-500">คำแนะนำ: ตอบให้ครอบคลุมประเด็นสำคัญของคำถาม</p>` : ''}
+                        </div>
+                    `;
+                } else {
+                    answerArea = `
+                        <div class="space-y-2.5">
+                            ${(item.options || []).map((opt, oIndex) => `
+                                <label id="opt-label-${qIndex}-${oIndex}" class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 cursor-pointer transition-all text-sm sm:text-base">
+                                    <input type="radio" name="question-${qIndex}" value="${oIndex}" class="mt-0.5 w-5 h-5 text-blue-600">
+                                    <span class="text-slate-800">${esc(opt)}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div id="q-card-${qIndex}" class="p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-semibold">${esc(item.category || 'ทั่วไป')}</span>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md ${badgeClass} text-xs font-semibold">${badgeText}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">${qIndex + 1}. ${esc(item.question)}</h3>
+                        </div>
+                        ${answerArea}
+                        <div id="explanation-${qIndex}" class="hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function submitQuiz() {
             const warningEl = document.getElementById('quiz-warning');
             let score = 0;
             let unanswered = false;
 
-            // ตรวจสอบว่าตอบครบทุกข้อหรือไม่
             for (let i = 0; i < quizData.length; i++) {
-                const selected = document.querySelector(`input[name="question-${i}"]:checked`);
-                if (!selected) {
-                    unanswered = true;
-                    break;
+                const item = quizData[i];
+                if (item.type === 'written') {
+                    const txt = (document.getElementById(`written-ans-${i}`)?.value || '').trim();
+                    if (!txt) { unanswered = true; break; }
+                } else {
+                    const selected = document.querySelector(`input[name="question-${i}"]:checked`);
+                    if (!selected) { unanswered = true; break; }
                 }
             }
 
@@ -1412,56 +1700,77 @@
             }
             warningEl.classList.add('hidden');
 
-            // ตรวจคำตอบรายข้อ
             quizData.forEach((item, qIndex) => {
-                const selected = document.querySelector(`input[name="question-${qIndex}"]:checked`);
-                const userAns = parseInt(selected.value, 10);
-                const isCorrect = (userAns === item.correct);
-                if (isCorrect) score++;
-
-                // ไฮไลต์ตัวเลือกที่ถูกและผิด
-                item.options.forEach((_, oIndex) => {
-                    const label = document.getElementById(`opt-label-${qIndex}-${oIndex}`);
-                    label.classList.remove('border-slate-200', 'bg-white', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
-                    if (oIndex === item.correct) {
-                        label.classList.add('border-emerald-500', 'bg-emerald-50', 'font-medium');
-                    } else if (oIndex === userAns && !isCorrect) {
-                        label.classList.add('border-rose-500', 'bg-rose-50');
-                    } else {
-                        label.classList.add('border-slate-200', 'bg-white', 'opacity-70');
-                    }
-                });
-
-                // แสดงคำอธิบายเฉลยรายข้อ
                 const expEl = document.getElementById(`explanation-${qIndex}`);
-                expEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-950', 'bg-rose-100', 'text-rose-950');
-                if (isCorrect) {
-                    expEl.classList.add('bg-emerald-100', 'text-emerald-950');
-                    expEl.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-700"></i> ถูกต้อง!</strong> ${item.explanation}`;
+                expEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-950', 'bg-rose-100', 'text-rose-950', 'bg-blue-100', 'text-blue-950');
+
+                if (item.type === 'written') {
+                    const userText = (document.getElementById(`written-ans-${qIndex}`)?.value || '').trim().toLowerCase();
+                    const keywords = Array.isArray(item.keywords) ? item.keywords.filter(Boolean) : [];
+                    let isPassed = false;
+                    if (keywords.length > 0) {
+                        const matched = keywords.filter(kw => userText.includes(kw.toLowerCase().trim()));
+                        isPassed = matched.length >= Math.max(1, Math.ceil(keywords.length / 2));
+                    } else {
+                        isPassed = userText.length >= 10;
+                    }
+                    if (isPassed) score++;
+
+                    expEl.classList.add(isPassed ? 'bg-emerald-100' : 'bg-blue-100', isPassed ? 'text-emerald-950' : 'text-blue-950');
+                    expEl.innerHTML = `
+                        <div class="space-y-1">
+                            <strong>${isPassed ? '<i class="fa-solid fa-circle-check text-emerald-700"></i> ตอบได้ตรงประเด็น!' : '<i class="fa-solid fa-circle-info text-blue-700"></i> บันทึกคำตอบข้อเขียนแล้ว'}</strong>
+                            ${item.sampleAnswer ? `<p><strong>แนวคำตอบของอาจารย์:</strong> ${esc(item.sampleAnswer)}</p>` : ''}
+                            ${item.explanation ? `<p class="text-xs opacity-90">${esc(item.explanation)}</p>` : ''}
+                        </div>
+                    `;
                 } else {
-                    expEl.classList.add('bg-rose-100', 'text-rose-950');
-                    expEl.innerHTML = `<strong><i class="fa-solid fa-circle-xmark text-rose-700"></i> ยังไม่ถูกต้อง</strong> — ${item.explanation}`;
+                    const selected = document.querySelector(`input[name="question-${qIndex}"]:checked`);
+                    const userAns = parseInt(selected.value, 10);
+                    const isCorrect = (userAns === item.correct);
+                    if (isCorrect) score++;
+
+                    (item.options || []).forEach((_, oIndex) => {
+                        const label = document.getElementById(`opt-label-${qIndex}-${oIndex}`);
+                        if (!label) return;
+                        label.classList.remove('border-slate-200', 'bg-white', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                        if (oIndex === item.correct) {
+                            label.classList.add('border-emerald-500', 'bg-emerald-50', 'font-medium');
+                        } else if (oIndex === userAns && !isCorrect) {
+                            label.classList.add('border-rose-500', 'bg-rose-50');
+                        } else {
+                            label.classList.add('border-slate-200', 'bg-white', 'opacity-70');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        expEl.classList.add('bg-emerald-100', 'text-emerald-950');
+                        expEl.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-700"></i> ถูกต้อง!</strong> ${esc(item.explanation || '')}`;
+                    } else {
+                        expEl.classList.add('bg-rose-100', 'text-rose-950');
+                        expEl.innerHTML = `<strong><i class="fa-solid fa-circle-xmark text-rose-700"></i> ยังไม่ถูกต้อง</strong> — ${esc(item.explanation || '')}`;
+                    }
                 }
             });
 
-            // บันทึกคะแนนลง LocalStorage ตามคีย์ที่ระบุ
+            const total = quizData.length;
             try {
-                localStorage.setItem('ai_rights_quiz_score', score);
+                localStorage.setItem('ai_rights_quiz_score', `${score}/${total}`);
                 localStorage.setItem('ai_rights_completed_modules', JSON.stringify(['law', 'ethics', 'security']));
                 refreshLocalProgressBadges();
             } catch (e) {}
 
-            // แสดงกล่องสรุปคะแนนรวมด้านบน
             const resultBanner = document.getElementById('quiz-result-banner');
             resultBanner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-amber-50', 'border-amber-300');
-            if (score >= 4) {
+            const ratio = total > 0 ? score / total : 0;
+            if (ratio >= 0.8) {
                 resultBanner.classList.add('bg-emerald-50', 'border-emerald-300');
                 resultBanner.innerHTML = `
                     <div class="flex items-start sm:items-center gap-3 sm:gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl font-bold shrink-0">${score}/5</div>
+                        <div class="px-3.5 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg font-bold shrink-0">${score}/${total}</div>
                         <div>
-                            <h3 class="text-base sm:text-lg font-bold text-emerald-950">ยอดเยี่ยมมาก! คุณได้คะแนน ${score} เต็ม 5 คะแนน</h3>
-                            <p class="text-sm text-emerald-800">คุณเข้าใจหลักกฎหมาย จริยธรรม และความปลอดภัยในการใช้งาน Generative AI เป็นอย่างดี สามารถนำไปประยุกต์ใช้จริงได้อย่างมั่นใจ</p>
+                            <h3 class="text-base sm:text-lg font-bold text-emerald-950">ยอดเยี่ยมมาก! คุณได้คะแนน ${score} เต็ม ${total} คะแนน</h3>
+                            <p class="text-sm text-emerald-800">คุณเข้าใจหลักกฎหมาย จริยธรรม และความปลอดภัยในการใช้งาน Generative AI เป็นอย่างดี</p>
                         </div>
                     </div>
                 `;
@@ -1469,27 +1778,28 @@
                 resultBanner.classList.add('bg-amber-50', 'border-amber-300');
                 resultBanner.innerHTML = `
                     <div class="flex items-start sm:items-center gap-3 sm:gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl font-bold shrink-0">${score}/5</div>
+                        <div class="px-3.5 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg font-bold shrink-0">${score}/${total}</div>
                         <div>
-                            <h3 class="text-base sm:text-lg font-bold text-amber-950">คุณได้คะแนน ${score} เต็ม 5 คะแนน</h3>
-                            <p class="text-sm text-amber-900">ลองอ่านคำอธิบายเฉลยในแต่ละข้อด้านล่าง เพื่อทบทวนจุดสำคัญเรื่องหลัก Human Authorship และการป้องกันความเสี่ยงนะครับ</p>
+                            <h3 class="text-base sm:text-lg font-bold text-amber-950">คุณได้คะแนน ${score} เต็ม ${total} คะแนน</h3>
+                            <p class="text-sm text-amber-900">ลองอ่านคำอธิบายเฉลยในแต่ละข้อด้านล่าง เพื่อทบทวนจุดสำคัญเพิ่มเติมนะครับ</p>
                         </div>
                     </div>
                 `;
             }
-            saveScore(score);
+            saveScore(score, total);
             resultBanner.style.scrollMarginTop = '9rem';
             resultBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // รีเซ็ตแบบทดสอบ
         function resetQuiz() {
             document.getElementById('quiz-result-banner').classList.add('hidden');
             document.getElementById('quiz-warning').classList.add('hidden');
             renderQuiz();
         }
 
-        // ===== ระบบเข้าสู่ระบบ (เชื่อม Google Apps Script) =====
+        // =========================================================================
+        // 4. ระบบเข้าสู่ระบบ & แดชบอร์ดจัดการของอาจารย์
+        // =========================================================================
         const API_URL = 'https://script.google.com/macros/s/AKfycbzmVWueR6kELX5QA2CIVQxKTOr9SGibqJWwxLadtwXsIsTgr9yzREZ0gnfu6Clm1EUMqg/exec';
         const TK = 'arc_token';
         let mode = 'login', pendingEmail = '';
@@ -1526,20 +1836,19 @@
         function closeAuth() { $('auth').classList.add('hidden'); $('auth').classList.remove('flex'); document.body.style.overflow = ''; }
         function getToken() { try { return localStorage.getItem(TK); } catch (e) { return null; } }
         function setToken(t) { try { t ? localStorage.setItem(TK, t) : localStorage.removeItem(TK); } catch (e) {} }
-        function showLogout(on) { $('logout-btn').classList.toggle('hidden', !on); $('logout-btn').classList.toggle('inline-flex', on); }
 
         async function api(action, data = {}) {
             if (API_URL.startsWith('PASTE')) return { ok: false, msg: 'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html' };
             if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL))
-                return { ok: false, msg: 'API_URL ไม่ถูกต้อง ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้ายด้วย /exec' };
+                return { ok: false, msg: 'API_URL ไม่ถูกต้อง' };
             let r;
             try {
                 r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, ...data }) });
             } catch (e) {
-                return { ok: false, msg: 'เชื่อมต่อ API ไม่ได้ (มักเกิดจากตั้งสิทธิ์ Deploy ไม่ใช่ "ทุกคน" หรือ URL ผิด) หรืออินเทอร์เน็ตมีปัญหา' };
+                return { ok: false, msg: 'เชื่อมต่อ API ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต' };
             }
             try { return await r.json(); }
-            catch (e) { return { ok: false, msg: 'API ตอบกลับผิดรูปแบบ (โค้ดใน Apps Script อาจยังไม่ได้ Deploy เวอร์ชันล่าสุด)' }; }
+            catch (e) { return { ok: false, msg: 'API ตอบกลับผิดรูปแบบ' }; }
         }
 
         async function authSubmit() {
@@ -1585,10 +1894,13 @@
             }
         }
 
-        // ===== บทบาทผู้ใช้: นักศึกษา / อาจารย์ =====
         let currentUser = null;
+        let currentTeacherTab = 'scores';
+        let selectedLessonPage = 'law';
+        let editingQuizIndex = -1;
+
         const ROLE_TH = { student: 'นักศึกษา', teacher: 'อาจารย์' };
-        const vis = (id, on) => { $(id).classList.toggle('hidden', !on); $(id).classList.toggle('inline-flex', on); };
+        const vis = (id, on) => { const el = $(id); if (el) { el.classList.toggle('hidden', !on); el.classList.toggle('inline-flex', on); } };
         const getRole = () => (document.querySelector('input[name="role"]:checked') || {}).value || 'student';
         const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const fmtT = t => new Date(Number(t)).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
@@ -1597,11 +1909,34 @@
         function applyUser(r) {
             currentUser = r && r.ok ? { email: r.email, role: r.role === 'teacher' ? 'teacher' : 'student' } : null;
             ['user-chip', 'dash-btn', 'logout-btn'].forEach(id => vis(id, !!currentUser));
+            const isTeacher = currentUser && currentUser.role === 'teacher';
+            document.querySelectorAll('.teacher-only').forEach(el => {
+                el.classList.toggle('hidden', !isTeacher);
+                el.classList.toggle('inline-flex', isTeacher);
+            });
+            applyAllLessonCustomizations();
             if (!currentUser) return;
-            const t = currentUser.role === 'teacher';
-            $('user-chip').innerHTML = '<i class="fa-solid ' + (t ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i> ' + ROLE_TH[currentUser.role];
+            $('user-chip').innerHTML = '<i class="fa-solid ' + (isTeacher ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i> ' + ROLE_TH[currentUser.role];
             $('user-chip').title = currentUser.email;
-            $('dash-label').textContent = t ? 'แดชบอร์ดอาจารย์' : 'ผลของฉัน';
+            $('dash-label').textContent = isTeacher ? 'จัดการระบบอาจารย์' : 'ผลของฉัน';
+        }
+
+        function openLessonManager(pageId) {
+            selectedLessonPage = pageId || 'law';
+            currentTeacherTab = 'lessons';
+            navigateTo('dashboard');
+        }
+
+        function openQuizManager() {
+            editingQuizIndex = -1;
+            currentTeacherTab = 'quiz';
+            navigateTo('dashboard');
+        }
+
+        function switchTeacherTab(tab) {
+            currentTeacherTab = tab;
+            editingQuizIndex = -1;
+            loadDashboard();
         }
 
         const statCard = (a, b) => '<div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><div class="text-xs text-slate-500">' + a + '</div><div class="text-lg font-bold text-slate-900">' + b + '</div></div>';
@@ -1613,7 +1948,7 @@
                 '<ul class="divide-y divide-slate-200 text-sm">' + rows.map(x => '<li class="flex justify-between gap-3 py-2.5"><span class="text-slate-600">' + fmtT(x.t) + '</span><strong>' + x.score + '/' + x.total + '</strong></li>').join('') + '</ul>';
         }
 
-        function teacherHtml(list) {
+        function teacherScoresHtml(list) {
             if (!list.length) return '<p class="text-sm text-slate-600">ยังไม่มีนักศึกษาลงทะเบียน</p>';
             const done = list.filter(s => s.attempts > 0);
             const avg = done.length ? Math.round(done.reduce((a, s) => a + s.best.score / s.best.total, 0) / done.length * 100) + '%' : '-';
@@ -1622,20 +1957,322 @@
                 '<div class="overflow-x-auto rounded-2xl border border-slate-200"><table class="rtable w-full text-left text-sm border-collapse"><thead><tr class="bg-slate-100 text-slate-800"><th class="p-3">อีเมล</th><th class="p-3">ครั้งที่ทำ</th><th class="p-3">คะแนนดีที่สุด</th><th class="p-3">ล่าสุด</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white">' + rows + '</tbody></table></div>';
         }
 
-        async function loadDashboard() {
-            if (!currentUser) return;
-            const t = currentUser.role === 'teacher', box = $('dash-body');
-            $('dash-title').textContent = t ? 'แดชบอร์ดอาจารย์: ผลแบบทดสอบของนักศึกษา' : 'ผลแบบทดสอบของฉัน';
-            box.innerHTML = '<p class="text-sm text-slate-500">กำลังโหลด...</p>';
-            const r = await api(t ? 'all_scores' : 'my_scores', { token: getToken() });
-            box.innerHTML = !r.ok ? '<p class="text-sm text-rose-600">' + esc(r.msg || 'โหลดข้อมูลไม่สำเร็จ') + '</p>' : (t ? teacherHtml(r.students) : studentHtml(r.scores));
+        // ฟอร์มจัดการเนื้อหาบทเรียนสำหรับอาจารย์
+        function renderTeacherLessonEditor() {
+            const blocks = getCustomBlocks();
+            const currentEl = document.getElementById(`lesson-body-${selectedLessonPage}`);
+            const currentHtml = currentEl ? currentEl.innerHTML.trim() : '';
+
+            return `
+                <div class="space-y-6">
+                    <!-- 1. เพิ่มหัวข้อบทเรียนเสริมใหม่ -->
+                    <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base sm:text-lg">
+                            <i class="fa-solid fa-plus-circle text-blue-600"></i> เพิ่มหัวข้อเนื้อหาเสริมในบทเรียน
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">เลือกหน้าที่ต้องการเพิ่มเนื้อหา:</label>
+                                <select id="new-block-page" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                                    ${Object.entries(LESSON_PAGES).map(([k, v]) => `<option value="${k}" ${k === selectedLessonPage ? 'selected' : ''}>${v}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">หัวข้อเรื่อง:</label>
+                                <input id="new-block-title" type="text" placeholder="เช่น ประกาศกรมทรัพย์สินทางปัญญาเพิ่มเติม..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">รายละเอียดเนื้อหา:</label>
+                            <textarea id="new-block-content" rows="4" placeholder="พิมพ์เนื้อหา คำอธิบาย หรือกรณีศึกษาเพิ่มเติมสำหรับนักศึกษา..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+                        </div>
+                        <button onclick="handleCreateBlock()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> บันทึกเพิ่มหัวข้อเนื้อหา
+                        </button>
+                    </div>
+
+                    <!-- รายการหัวข้อเสริมที่เพิ่มไว้ -->
+                    <div class="space-y-2.5">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">รายการหัวข้อเสริมที่อาจารย์เพิ่มไว้ (${blocks.length} รายการ)</h3>
+                        ${blocks.length === 0 ? '<p class="text-sm text-slate-500">ยังไม่มีหัวข้อเสริมที่เพิ่มเข้ามา</p>' : `
+                            <div class="space-y-2">
+                                ${blocks.map(b => `
+                                    <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <span class="text-xs font-semibold text-blue-600">${LESSON_PAGES[b.page] || b.page}</span>
+                                            <p class="font-bold text-sm text-slate-900 truncate">${esc(b.title)}</p>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <button onclick="navigateTo('${b.page}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium">ดูหน้าเว็บ</button>
+                                            <button onclick="deleteCustomBlock('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium">ลบ</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+
+                    <!-- 2. แก้ไขเนื้อหาหลักของแต่ละหน้าโดยตรง -->
+                    <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base sm:text-lg">
+                                <i class="fa-solid fa-code text-amber-600"></i> แก้ไขเนื้อหาหลักของหน้าบทเรียน
+                            </h3>
+                            <select onchange="selectedLessonPage=this.value; loadDashboard();" class="p-2 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                                ${Object.entries(LESSON_PAGES).map(([k, v]) => `<option value="${k}" ${k === selectedLessonPage ? 'selected' : ''}>${v}</option>`).join('')}
+                            </select>
+                        </div>
+                        <p class="text-xs text-slate-500">สามารถแก้ไขข้อความหรือโครงสร้าง HTML ของเนื้อหาหลักในหน้า <strong>${LESSON_PAGES[selectedLessonPage]}</strong> ได้โดยตรง</p>
+                        <textarea id="lesson-html-editor" rows="8" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-xs font-mono leading-relaxed">${esc(currentHtml)}</textarea>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="saveLessonOverride(selectedLessonPage, $('lesson-html-editor').value)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+                                บันทึกการแก้ไขเนื้อหาหลัก
+                            </button>
+                            <button onclick="resetLessonOverride(selectedLessonPage)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium">
+                                คืนค่าเนื้อหาต้นฉบับ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
         }
 
-        async function saveScore(score) {
+        function handleCreateBlock() {
+            const page = $('new-block-page').value;
+            const title = $('new-block-title').value.trim();
+            const content = $('new-block-content').value.trim();
+            if (!title || !content) {
+                showToast('กรุณากรอกหัวข้อและรายละเอียดเนื้อหาให้ครบ', '⚠️');
+                return;
+            }
+            addCustomBlock(page, title, content);
+            loadDashboard();
+        }
+
+        // ฟอร์มจัดการข้อสอบ (รองรับทั้งข้อช้อย MCQ และข้อเขียน Written)
+        function renderTeacherQuizEditor() {
+            const list = getQuizData();
+            const editingItem = editingQuizIndex >= 0 ? list[editingQuizIndex] : null;
+            const qType = editingItem ? editingItem.type : 'mcq';
+
+            return `
+                <div class="space-y-6">
+                    <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base sm:text-lg">
+                                <i class="fa-solid ${editingItem ? 'fa-pen' : 'fa-plus-circle'} text-blue-600"></i>
+                                ${editingItem ? `แก้ไขข้อสอบข้อที่ ${editingQuizIndex + 1}` : 'เพิ่มข้อสอบใหม่ (เลือกได้ทั้งข้อช้อยและข้อเขียน)'}
+                            </h3>
+                            ${editingItem ? `<button onclick="editingQuizIndex=-1; loadDashboard();" class="text-xs text-slate-500 hover:underline">ยกเลิกการแก้ไข</button>` : ''}
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">รูปแบบข้อสอบ:</label>
+                                <select id="q-form-type" onchange="toggleQuizFormType()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                                    <option value="mcq" ${qType === 'mcq' ? 'selected' : ''}>ข้อช้อย (ปรนัย 4 ตัวเลือก)</option>
+                                    <option value="written" ${qType === 'written' ? 'selected' : ''}>ข้อเขียน (อัตนัย พิมพ์ตอบ)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">หมวดหมู่ / มิติ:</label>
+                                <input id="q-form-cat" type="text" value="${editingItem ? esc(editingItem.category) : 'มิติกฎหมายดิจิทัล'}" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">คำถาม:</label>
+                            <textarea id="q-form-question" rows="2" placeholder="พิมพ์โจทย์คำถามที่นี่..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm">${editingItem ? esc(editingItem.question) : ''}</textarea>
+                        </div>
+
+                        <!-- ส่วนตั้งค่าเฉพาะข้อช้อย (MCQ) -->
+                        <div id="q-form-mcq-box" class="${qType === 'written' ? 'hidden' : ''} space-y-3">
+                            <label class="block text-xs font-semibold text-slate-600">ตัวเลือก 4 ข้อ (เลือกปุ่มวงกลมหน้าข้อที่ถูกต้อง):</label>
+                            ${[0, 1, 2, 3].map(idx => `
+                                <div class="flex items-center gap-2">
+                                    <input type="radio" name="q-form-correct" value="${idx}" ${(editingItem && editingItem.correct === idx) || (!editingItem && idx === 0) ? 'checked' : ''} class="w-4 h-4 text-blue-600">
+                                    <input id="q-form-opt-${idx}" type="text" placeholder="ตัวเลือกที่ ${idx + 1}" value="${editingItem && editingItem.options ? esc(editingItem.options[idx] || '') : ''}" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- ส่วนตั้งค่าเฉพาะข้อเขียน (Written) -->
+                        <div id="q-form-written-box" class="${qType === 'written' ? '' : 'hidden'} space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">คำสำคัญสำหรับตรวจคำตอบอัตโนมัติ (คั่นด้วยเครื่องหมายจุลภาค , เช่น มนุษย์, มาตรา 4, ไม่มีลิขสิทธิ์):</label>
+                                <input id="q-form-keywords" type="text" placeholder="เช่น มนุษย์, Human Authorship, ไม่มีลิขสิทธิ์" value="${editingItem && editingItem.keywords ? esc(editingItem.keywords.join(', ')) : ''}" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">แนวคำตอบเฉลยสำหรับแสดงให้นักศึกษาดู:</label>
+                                <textarea id="q-form-sample" rows="2" placeholder="พิมพ์แนวคำตอบที่ถูกต้อง..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">${editingItem && editingItem.sampleAnswer ? esc(editingItem.sampleAnswer) : ''}</textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">คำอธิบายเฉลยเพิ่มเติม:</label>
+                            <textarea id="q-form-exp" rows="2" placeholder="อธิบายเหตุผลประกอบเฉลย..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">${editingItem ? esc(editingItem.explanation || '') : ''}</textarea>
+                        </div>
+
+                        <button onclick="handleSaveQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> ${editingItem ? 'บันทึกการแก้ไขข้อสอบ' : 'เพิ่มข้อสอบลงแบบทดสอบ'}
+                        </button>
+                    </div>
+
+                    <!-- รายการข้อสอบทั้งหมดในระบบ -->
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-slate-900 text-base">คลังข้อสอบปัจจุบัน (${list.length} ข้อ)</h3>
+                            <button onclick="handleResetDefaultQuiz()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-600">
+                                รีเซ็ตข้อสอบกลับเป็นค่าเริ่มต้น 5 ข้อ
+                            </button>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${list.map((q, idx) => `
+                                <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="space-y-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2 py-0.5 rounded text-xs font-semibold ${q.type === 'written' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">
+                                                ${q.type === 'written' ? 'ข้อเขียน' : 'ข้อช้อย'}
+                                            </span>
+                                            <span class="text-xs text-slate-500">${esc(q.category)}</span>
+                                        </div>
+                                        <p class="font-bold text-sm text-slate-900">${idx + 1}. ${esc(q.question)}</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <button onclick="editingQuizIndex=${idx}; loadDashboard();" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold">แก้ไข</button>
+                                        <button onclick="handleDeleteQuizQuestion(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">ลบ</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleQuizFormType() {
+            const type = $('q-form-type').value;
+            $('q-form-mcq-box').classList.toggle('hidden', type === 'written');
+            $('q-form-written-box').classList.toggle('hidden', type !== 'written');
+        }
+
+        function handleSaveQuizQuestion() {
+            const type = $('q-form-type').value;
+            const category = $('q-form-cat').value.trim() || 'ทั่วไป';
+            const question = $('q-form-question').value.trim();
+            const explanation = $('q-form-exp').value.trim();
+
+            if (!question) {
+                showToast('กรุณากรอกคำถามให้เรียบร้อย', '⚠️');
+                return;
+            }
+
+            let newObj = {
+                id: 'q_' + Date.now(),
+                type,
+                category,
+                question,
+                explanation
+            };
+
+            if (type === 'written') {
+                const kwRaw = $('q-form-keywords').value.trim();
+                newObj.keywords = kwRaw ? kwRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+                newObj.sampleAnswer = $('q-form-sample').value.trim();
+            } else {
+                const options = [0, 1, 2, 3].map(i => $('q-form-opt-' + i).value.trim());
+                if (options.some(o => !o)) {
+                    showToast('กรุณากรอกตัวเลือกให้ครบทั้ง 4 ข้อ', '⚠️');
+                    return;
+                }
+                const correctRadio = document.querySelector('input[name="q-form-correct"]:checked');
+                newObj.options = options;
+                newObj.correct = correctRadio ? parseInt(correctRadio.value, 10) : 0;
+            }
+
+            const list = getQuizData();
+            if (editingQuizIndex >= 0 && editingQuizIndex < list.length) {
+                list[editingQuizIndex] = newObj;
+                showToast('บันทึกการแก้ไขข้อสอบแล้ว', '✅');
+            } else {
+                list.push(newObj);
+                showToast('เพิ่มข้อสอบใหม่เรียบร้อยแล้ว', '✅');
+            }
+            setQuizData(list);
+            renderQuiz();
+            editingQuizIndex = -1;
+            loadDashboard();
+        }
+
+        function handleDeleteQuizQuestion(idx) {
+            const list = getQuizData();
+            if (list.length <= 1) {
+                showToast('ต้องมีข้อสอบอย่างน้อย 1 ข้อในระบบ', '⚠️');
+                return;
+            }
+            list.splice(idx, 1);
+            setQuizData(list);
+            renderQuiz();
+            loadDashboard();
+            showToast('ลบข้อสอบเรียบร้อยแล้ว', '🗑️');
+        }
+
+        function handleResetDefaultQuiz() {
+            setQuizData(DEFAULT_QUIZ_DATA);
+            renderQuiz();
+            loadDashboard();
+            showToast('รีเซ็ตข้อสอบเป็นค่าเริ่มต้นแล้ว', '↩️');
+        }
+
+        async function loadDashboard() {
+            if (!currentUser) return;
+            const isTeacher = currentUser.role === 'teacher';
+            const box = $('dash-body');
+            const tabsEl = $('teacher-tabs');
+
+            tabsEl.classList.toggle('hidden', !isTeacher);
+
+            if (!isTeacher) {
+                $('dash-title').textContent = 'ผลแบบทดสอบของฉัน';
+                $('dash-subtitle').textContent = 'ประวัติการทำแบบทดสอบและคะแนนสูงสุดของคุณ';
+                box.innerHTML = '<p class="text-sm text-slate-500">กำลังโหลด...</p>';
+                const r = await api('my_scores', { token: getToken() });
+                box.innerHTML = !r.ok ? '<p class="text-sm text-rose-600">' + esc(r.msg || 'โหลดข้อมูลไม่สำเร็จ') + '</p>' : studentHtml(r.scores);
+                return;
+            }
+
+            // อัปเดตปุ่มแท็บของอาจารย์
+            document.querySelectorAll('.ttab-btn').forEach(btn => {
+                const active = btn.dataset.ttab === currentTeacherTab;
+                btn.className = 'ttab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ' +
+                    (active ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+            });
+
+            if (currentTeacherTab === 'lessons') {
+                $('dash-title').textContent = 'จัดการเนื้อหาบทเรียน (สำหรับอาจารย์)';
+                $('dash-subtitle').textContent = 'เพิ่มหัวข้อเนื้อหาเสริมหรือแก้ไขเนื้อหาในแต่ละหน้าบทเรียน';
+                box.innerHTML = renderTeacherLessonEditor();
+            } else if (currentTeacherTab === 'quiz') {
+                $('dash-title').textContent = 'จัดการข้อสอบ (ข้อช้อย & ข้อเขียน)';
+                $('dash-subtitle').textContent = 'เพิ่ม แก้ไข หรือลบข้อสอบทั้งแบบปรนัยและอัตนัย';
+                box.innerHTML = renderTeacherQuizEditor();
+            } else {
+                $('dash-title').textContent = 'แดชบอร์ดอาจารย์: ผลแบบทดสอบของนักศึกษา';
+                $('dash-subtitle').textContent = 'ติดตามความคืบหน้าและคะแนนแบบทดสอบของนักศึกษาทั้งหมด';
+                box.innerHTML = '<p class="text-sm text-slate-500">กำลังโหลด...</p>';
+                const r = await api('all_scores', { token: getToken() });
+                box.innerHTML = !r.ok ? '<p class="text-sm text-rose-600">' + esc(r.msg || 'โหลดข้อมูลไม่สำเร็จ') + '</p>' : teacherScoresHtml(r.students);
+            }
+        }
+
+        async function saveScore(score, total) {
             const b = $('quiz-result-banner');
             if (!currentUser) return;
-            if (currentUser.role !== 'student') { b.insertAdjacentHTML('beforeend', '<p class="text-xs mt-3 text-slate-600">บัญชีอาจารย์ไม่บันทึกคะแนน</p>'); return; }
-            const r = await api('save_score', { token: getToken(), score, total: quizData.length });
+            if (currentUser.role !== 'student') {
+                b.insertAdjacentHTML('beforeend', '<p class="text-xs mt-3 text-slate-600">บัญชีอาจารย์ไม่บันทึกคะแนน (สำหรับทดสอบข้อสอบ)</p>');
+                return;
+            }
+            const r = await api('save_score', { token: getToken(), score, total: total || quizData.length });
             b.insertAdjacentHTML('beforeend', '<p class="text-xs mt-3 ' + (r.ok ? 'text-emerald-800' : 'text-rose-700') + '">' + (r.ok ? 'บันทึกคะแนนของคุณแล้ว' : esc(r.msg || 'บันทึกคะแนนไม่สำเร็จ')) + '</p>');
         }
 
@@ -1647,16 +2284,20 @@
             $('page-dashboard').classList.remove('hidden');
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const on = btn.dataset.nav === 'dashboard';
-                btn.classList.toggle('tab-active', on); btn.classList.toggle('text-slate-600', !on); btn.classList.toggle('hover:bg-slate-100', !on);
+                btn.classList.toggle('tab-active', on);
+                if (!on && btn.id !== 'dash-btn') {
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                }
             });
-            $('mobile-page-badge').textContent = 'แดชบอร์ด';
+            $('mobile-page-badge').textContent = 'จัดการ';
             pager.classList.add('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             loadDashboard();
         }
 
-        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
         window.onload = function () {
+            captureDefaultLessons();
+            applyAllLessonCustomizations();
             renderQuiz();
             refreshLocalProgressBadges();
             navigateTo('home');
