@@ -213,9 +213,9 @@
                     </button>
 
                     <!-- ปุ่มสลับธีม สว่าง / มืด -->
-                    <button id="theme-toggle-btn" onclick="toggleTheme()" title="สลับธีม สว่าง/มืด" aria-label="สลับธีม สว่าง/มืด" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center gap-1.5">
-                        <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
-                        <span id="theme-label" class="hidden md:inline">ธีมมืด</span>
+                    <!-- ปุ่มสลับธีม สว่าง / มืด (แสดงเฉพาะไอคอนดวงอาทิตย์/พระจันทร์) -->
+                    <button id="theme-toggle-btn" onclick="toggleTheme()" title="สลับธีม สว่าง/มืด" aria-label="สลับธีม สว่าง/มืด" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center justify-center shrink-0">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm sm:text-base"></i>
                     </button>
 
                     <!-- ชิปแสดงบทบาทผู้ใช้ (นักศึกษา / อาจารย์) -->
@@ -1207,9 +1207,7 @@
             const metaTheme = document.querySelector('meta[name="theme-color"]');
             if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
             const icon = document.getElementById('theme-icon');
-            const label = document.getElementById('theme-label');
-            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-xs text-amber-400' : 'fa-solid fa-moon text-xs';
-            if (label) label.textContent = isDark ? 'ธีมสว่าง' : 'ธีมมืด';
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-sm sm:text-base text-amber-400' : 'fa-solid fa-moon text-sm sm:text-base';
         }
         function toggleTheme() {
             const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
