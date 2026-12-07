@@ -171,6 +171,51 @@
             .fade-in { animation: none; }
             html, body { scroll-behavior: auto; }
         }
+
+        /* =========================================================
+           ปรับมุมมองมือถือ (Mobile UX)
+           ========================================================= */
+        /* ซ่อนหัวเว็บเมื่อเลื่อนลง แสดงเมื่อเลื่อนขึ้น เพื่อให้มีพื้นที่อ่านมากขึ้น */
+        @media (max-width: 1023px) {
+            header.site-header { transition: transform .25s ease; will-change: transform; }
+            header.site-header.header-hidden { transform: translateY(-100%); }
+        }
+        @media (max-width: 639px) {
+            /* ป้องกัน iOS ซูมหน้าจออัตโนมัติเมื่อแตะช่องกรอก (ต้องไม่ต่ำกว่า 16px) */
+            input:not([type="radio"]):not([type="checkbox"]), select, textarea { font-size: 16px !important; }
+            textarea { line-height: 1.6; }
+
+            #mobile-page-badge { display: none !important; }
+            #dash-label { display: none; }
+
+            /* แถบเปลี่ยนหน้าติดขอบล่าง กดด้วยนิ้วโป้งได้สะดวก */
+            body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+            body:has(#pager.hidden) { padding-bottom: 0; }
+            #pager {
+                position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+                margin: 0 !important; gap: .5rem;
+                flex-wrap: nowrap !important;
+                padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom, 0px)) !important;
+                background: rgba(255, 255, 255, .96);
+                -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+                border-top: 1px solid #e2e8f0 !important;
+                box-shadow: 0 -4px 16px rgba(15, 23, 42, .08);
+            }
+            #pager button { flex: none !important; padding: .7rem .95rem !important; }
+            #footer-page-indicator {
+                order: 0 !important; width: auto !important; flex: 1 1 0; min-width: 0;
+                font-size: .72rem !important; line-height: 1.3;
+            }
+            html.dark #pager { background: rgba(15, 23, 42, .96); border-color: #1e293b !important; box-shadow: 0 -4px 16px rgba(0, 0, 0, .35); }
+
+            /* การแจ้งเตือนลอยเหนือแถบล่าง กว้างเต็มจอ */
+            #toast-notification { left: .75rem !important; right: .75rem !important; bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
+
+            /* แท็บจัดการของอาจารย์: เลื่อนแนวนอนแถวเดียว */
+            #teacher-tabs { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-left: -.25rem; margin-right: -.25rem; padding-left: .25rem; padding-right: .25rem; }
+            #teacher-tabs::-webkit-scrollbar { display: none; }
+            #teacher-tabs .ttab-btn { flex: none; white-space: nowrap; min-height: 44px; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col">
@@ -1914,8 +1959,10 @@
             });
             applyAllLessonCustomizations();
             if (!currentUser) return;
-            $('user-chip').innerHTML = '<i class="fa-solid ' + (isTeacher ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i> ' + ROLE_TH[currentUser.role];
-            $('user-chip').title = currentUser.email;
+            $('user-chip').innerHTML = '<i class="fa-solid ' + (isTeacher ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i><span class="hidden sm:inline">' + ROLE_TH[currentUser.role] + '</span>';
+            $('user-chip').title = ROLE_TH[currentUser.role] + ' · ' + currentUser.email;
+            $('user-chip').setAttribute('aria-label', ROLE_TH[currentUser.role]);
+            $('dash-btn').setAttribute('aria-label', isTeacher ? 'จัดการระบบอาจารย์' : 'ผลของฉัน');
             $('dash-label').textContent = isTeacher ? 'จัดการระบบอาจารย์' : 'ผลของฉัน';
         }
 
@@ -2301,6 +2348,32 @@
             navigateTo('home');
             authInit();
         };
+    
+        // ===== ปรับมุมมองมือถือ =====
+        // ซ่อนหัวเว็บเมื่อเลื่อนลง / แสดงเมื่อเลื่อนขึ้น (เฉพาะจอเล็ก)
+        (function headerAutoHide() {
+            const h = document.querySelector('header.site-header');
+            let lastY = 0, ticking = false;
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    const y = Math.max(0, window.scrollY);
+                    if (window.innerWidth < 1024) {
+                        if (y > 140 && y > lastY + 6) h.classList.add('header-hidden');
+                        else if (y < lastY - 6 || y <= 60) h.classList.remove('header-hidden');
+                    } else h.classList.remove('header-hidden');
+                    lastY = y; ticking = false;
+                });
+            }, { passive: true });
+        })();
+        // ให้แถบสถานะของเบราว์เซอร์มือถือเปลี่ยนสีตามธีม สว่าง/มืด
+        (function syncThemeColor() {
+            const meta = document.querySelector('meta[name="theme-color"]');
+            const sync = () => { if (meta) meta.content = document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff'; };
+            new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+            sync();
+        })();
     </script>
 
     <!-- ระบบเข้าสู่ระบบด้วยอีเมล -->
