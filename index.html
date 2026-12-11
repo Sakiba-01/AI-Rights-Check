@@ -216,6 +216,15 @@
             #teacher-tabs::-webkit-scrollbar { display: none; }
             #teacher-tabs .ttab-btn { flex: none; white-space: nowrap; min-height: 44px; }
         }
+
+        /* เนื้อหาที่อาจารย์เพิ่ม/แก้ (ไม่มี class) ให้แสดงผลอ่านง่าย */
+        .rich :where(h3:not([class])) { font-size: 1.125rem; font-weight: 700; margin: .9rem 0 .3rem; }
+        .rich :where(ul:not([class])) { list-style: disc; padding-left: 1.4rem; }
+        .rich :where(ol:not([class])) { list-style: decimal; padding-left: 1.4rem; }
+        .rich :where(a:not([class])) { color: #2563eb; text-decoration: underline; }
+        .wysi-edit { min-height: 240px; max-height: 65vh; overflow: auto; outline: none; }
+        .wysi-edit:focus { box-shadow: 0 0 0 2px #3b82f6; }
+        @media (max-width: 639px) { .wysi-edit { font-size: 16px; } }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col">
@@ -597,7 +606,7 @@
                 </div>
 
                 <!-- เนื้อหาหลักของหน้า (แก้ไขได้โดยอาจารย์) -->
-                <div id="lesson-body-law" class="space-y-6">
+                <div id="lesson-body-law" class="rich space-y-6">
                     <div class="space-y-4">
                         <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-landmark text-blue-600"></i> กฎหมายไทยที่เกี่ยวข้อง: พระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537
@@ -752,7 +761,7 @@
                     </button>
                 </div>
 
-                <div id="lesson-body-ethics" class="space-y-6">
+                <div id="lesson-body-ethics" class="rich space-y-6">
                     <div class="grid md:grid-cols-2 gap-6">
                         <div class="p-4 sm:p-6 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-3">
                             <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center">
@@ -849,7 +858,7 @@
                     </button>
                 </div>
 
-                <div id="lesson-body-security" class="space-y-6">
+                <div id="lesson-body-security" class="rich space-y-6">
                     <div class="grid md:grid-cols-2 gap-6">
                         <div class="rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 bg-slate-50/50">
                             <div class="flex items-center gap-3">
@@ -965,7 +974,7 @@
                     </button>
                 </div>
 
-                <div id="lesson-body-casestudy" class="space-y-6">
+                <div id="lesson-body-casestudy" class="rich space-y-6">
                     <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-6 space-y-3">
                         <h2 class="text-lg font-bold text-amber-950 flex items-center gap-2">
                             <i class="fa-solid fa-book-open-reader text-amber-600"></i> เหตุการณ์จำลอง (Scenario)
@@ -1192,6 +1201,7 @@
                     <div>
                         <h1 id="dash-title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h1>
                         <p id="dash-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+                        <span id="sync-status" class="text-xs"></span>
                     </div>
                     <button onclick="loadDashboard()" class="shrink-0 px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
                         <i class="fa-solid fa-rotate-right"></i> รีเฟรช
@@ -1400,6 +1410,7 @@
         }
         function setCustomBlocks(arr) {
             try { localStorage.setItem(CUSTOM_BLOCKS_KEY, JSON.stringify(arr)); } catch (e) {}
+            pushContent('blocks', JSON.stringify(arr));
         }
 
         function applyAllLessonCustomizations() {
@@ -1410,7 +1421,7 @@
             Object.keys(LESSON_PAGES).forEach(pid => {
                 const bodyEl = document.getElementById(`lesson-body-${pid}`);
                 if (bodyEl && overrides[pid]) {
-                    bodyEl.innerHTML = overrides[pid];
+                    bodyEl.innerHTML = cleanHtml(overrides[pid]);
                 } else if (bodyEl && defaultLessonHTML[pid]) {
                     bodyEl.innerHTML = defaultLessonHTML[pid];
                 }
@@ -1458,6 +1469,7 @@
             const overrides = getLessonOverrides();
             overrides[page] = html;
             setLessonOverrides(overrides);
+            pushContent('ov:' + page, html);
             applyAllLessonCustomizations();
             showToast('บันทึกการแก้ไขเนื้อหาบทเรียนแล้ว', '✅');
         }
@@ -1466,6 +1478,7 @@
             const overrides = getLessonOverrides();
             delete overrides[page];
             setLessonOverrides(overrides);
+            pushContent('ov:' + page, '');
             applyAllLessonCustomizations();
             if (currentTeacherTab === 'lessons') loadDashboard();
             showToast('คืนค่าเนื้อหาต้นฉบับของหน้านี้แล้ว', '↩️');
@@ -1664,6 +1677,7 @@
 
         function setQuizData(list) {
             try { localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+            pushContent('quiz', JSON.stringify(list));
         }
 
         let quizData = getQuizData();
@@ -1956,6 +1970,7 @@
             });
             applyAllLessonCustomizations();
             if (!currentUser) return;
+            pullContent();
             $('user-chip').innerHTML = '<i class="fa-solid ' + (isTeacher ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i><span class="hidden sm:inline">' + ROLE_TH[currentUser.role] + '</span>';
             $('user-chip').title = ROLE_TH[currentUser.role] + ' · ' + currentUser.email;
             $('user-chip').setAttribute('aria-label', ROLE_TH[currentUser.role]);
@@ -2000,197 +2015,9 @@
         }
 
         // ฟอร์มจัดการเนื้อหาบทเรียนสำหรับอาจารย์
-        function renderTeacherLessonEditor() {
-            const blocks = getCustomBlocks();
-            const currentEl = document.getElementById(`lesson-body-${selectedLessonPage}`);
-            const currentHtml = currentEl ? currentEl.innerHTML.trim() : '';
 
-            return `
-                <div class="space-y-6">
-                    <!-- 1. เพิ่มหัวข้อบทเรียนเสริมใหม่ -->
-                    <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base sm:text-lg">
-                            <i class="fa-solid fa-plus-circle text-blue-600"></i> เพิ่มหัวข้อเนื้อหาเสริมในบทเรียน
-                        </h3>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">เลือกหน้าที่ต้องการเพิ่มเนื้อหา:</label>
-                                <select id="new-block-page" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                                    ${Object.entries(LESSON_PAGES).map(([k, v]) => `<option value="${k}" ${k === selectedLessonPage ? 'selected' : ''}>${v}</option>`).join('')}
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">หัวข้อเรื่อง:</label>
-                                <input id="new-block-title" type="text" placeholder="เช่น ประกาศกรมทรัพย์สินทางปัญญาเพิ่มเติม..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">รายละเอียดเนื้อหา:</label>
-                            <textarea id="new-block-content" rows="4" placeholder="พิมพ์เนื้อหา คำอธิบาย หรือกรณีศึกษาเพิ่มเติมสำหรับนักศึกษา..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
-                        </div>
-                        <button onclick="handleCreateBlock()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2">
-                            <i class="fa-solid fa-floppy-disk"></i> บันทึกเพิ่มหัวข้อเนื้อหา
-                        </button>
-                    </div>
-
-                    <!-- รายการหัวข้อเสริมที่เพิ่มไว้ -->
-                    <div class="space-y-2.5">
-                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">รายการหัวข้อเสริมที่อาจารย์เพิ่มไว้ (${blocks.length} รายการ)</h3>
-                        ${blocks.length === 0 ? '<p class="text-sm text-slate-500">ยังไม่มีหัวข้อเสริมที่เพิ่มเข้ามา</p>' : `
-                            <div class="space-y-2">
-                                ${blocks.map(b => `
-                                    <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
-                                        <div class="min-w-0">
-                                            <span class="text-xs font-semibold text-blue-600">${LESSON_PAGES[b.page] || b.page}</span>
-                                            <p class="font-bold text-sm text-slate-900 truncate">${esc(b.title)}</p>
-                                        </div>
-                                        <div class="flex items-center gap-2 shrink-0">
-                                            <button onclick="navigateTo('${b.page}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium">ดูหน้าเว็บ</button>
-                                            <button onclick="deleteCustomBlock('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium">ลบ</button>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        `}
-                    </div>
-
-                    <!-- 2. แก้ไขเนื้อหาหลักของแต่ละหน้าโดยตรง -->
-                    <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base sm:text-lg">
-                                <i class="fa-solid fa-code text-amber-600"></i> แก้ไขเนื้อหาหลักของหน้าบทเรียน
-                            </h3>
-                            <select onchange="selectedLessonPage=this.value; loadDashboard();" class="p-2 rounded-xl border border-slate-300 bg-white text-sm font-medium">
-                                ${Object.entries(LESSON_PAGES).map(([k, v]) => `<option value="${k}" ${k === selectedLessonPage ? 'selected' : ''}>${v}</option>`).join('')}
-                            </select>
-                        </div>
-                        <p class="text-xs text-slate-500">สามารถแก้ไขข้อความหรือโครงสร้าง HTML ของเนื้อหาหลักในหน้า <strong>${LESSON_PAGES[selectedLessonPage]}</strong> ได้โดยตรง</p>
-                        <textarea id="lesson-html-editor" rows="8" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-xs font-mono leading-relaxed">${esc(currentHtml)}</textarea>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="saveLessonOverride(selectedLessonPage, $('lesson-html-editor').value)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
-                                บันทึกการแก้ไขเนื้อหาหลัก
-                            </button>
-                            <button onclick="resetLessonOverride(selectedLessonPage)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium">
-                                คืนค่าเนื้อหาต้นฉบับ
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function handleCreateBlock() {
-            const page = $('new-block-page').value;
-            const title = $('new-block-title').value.trim();
-            const content = $('new-block-content').value.trim();
-            if (!title || !content) {
-                showToast('กรุณากรอกหัวข้อและรายละเอียดเนื้อหาให้ครบ', '⚠️');
-                return;
-            }
-            addCustomBlock(page, title, content);
-            loadDashboard();
-        }
 
         // ฟอร์มจัดการข้อสอบ (รองรับทั้งข้อช้อย MCQ และข้อเขียน Written)
-        function renderTeacherQuizEditor() {
-            const list = getQuizData();
-            const editingItem = editingQuizIndex >= 0 ? list[editingQuizIndex] : null;
-            const qType = editingItem ? editingItem.type : 'mcq';
-
-            return `
-                <div class="space-y-6">
-                    <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base sm:text-lg">
-                                <i class="fa-solid ${editingItem ? 'fa-pen' : 'fa-plus-circle'} text-blue-600"></i>
-                                ${editingItem ? `แก้ไขข้อสอบข้อที่ ${editingQuizIndex + 1}` : 'เพิ่มข้อสอบใหม่ (เลือกได้ทั้งข้อช้อยและข้อเขียน)'}
-                            </h3>
-                            ${editingItem ? `<button onclick="editingQuizIndex=-1; loadDashboard();" class="text-xs text-slate-500 hover:underline">ยกเลิกการแก้ไข</button>` : ''}
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">รูปแบบข้อสอบ:</label>
-                                <select id="q-form-type" onchange="toggleQuizFormType()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
-                                    <option value="mcq" ${qType === 'mcq' ? 'selected' : ''}>ข้อช้อย (ปรนัย 4 ตัวเลือก)</option>
-                                    <option value="written" ${qType === 'written' ? 'selected' : ''}>ข้อเขียน (อัตนัย พิมพ์ตอบ)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">หมวดหมู่ / มิติ:</label>
-                                <input id="q-form-cat" type="text" value="${editingItem ? esc(editingItem.category) : 'มิติกฎหมายดิจิทัล'}" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">คำถาม:</label>
-                            <textarea id="q-form-question" rows="2" placeholder="พิมพ์โจทย์คำถามที่นี่..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm">${editingItem ? esc(editingItem.question) : ''}</textarea>
-                        </div>
-
-                        <!-- ส่วนตั้งค่าเฉพาะข้อช้อย (MCQ) -->
-                        <div id="q-form-mcq-box" class="${qType === 'written' ? 'hidden' : ''} space-y-3">
-                            <label class="block text-xs font-semibold text-slate-600">ตัวเลือก 4 ข้อ (เลือกปุ่มวงกลมหน้าข้อที่ถูกต้อง):</label>
-                            ${[0, 1, 2, 3].map(idx => `
-                                <div class="flex items-center gap-2">
-                                    <input type="radio" name="q-form-correct" value="${idx}" ${(editingItem && editingItem.correct === idx) || (!editingItem && idx === 0) ? 'checked' : ''} class="w-4 h-4 text-blue-600">
-                                    <input id="q-form-opt-${idx}" type="text" placeholder="ตัวเลือกที่ ${idx + 1}" value="${editingItem && editingItem.options ? esc(editingItem.options[idx] || '') : ''}" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                                </div>
-                            `).join('')}
-                        </div>
-
-                        <!-- ส่วนตั้งค่าเฉพาะข้อเขียน (Written) -->
-                        <div id="q-form-written-box" class="${qType === 'written' ? '' : 'hidden'} space-y-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">คำสำคัญสำหรับตรวจคำตอบอัตโนมัติ (คั่นด้วยเครื่องหมายจุลภาค , เช่น มนุษย์, มาตรา 4, ไม่มีลิขสิทธิ์):</label>
-                                <input id="q-form-keywords" type="text" placeholder="เช่น มนุษย์, Human Authorship, ไม่มีลิขสิทธิ์" value="${editingItem && editingItem.keywords ? esc(editingItem.keywords.join(', ')) : ''}" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">แนวคำตอบเฉลยสำหรับแสดงให้นักศึกษาดู:</label>
-                                <textarea id="q-form-sample" rows="2" placeholder="พิมพ์แนวคำตอบที่ถูกต้อง..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">${editingItem && editingItem.sampleAnswer ? esc(editingItem.sampleAnswer) : ''}</textarea>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">คำอธิบายเฉลยเพิ่มเติม:</label>
-                            <textarea id="q-form-exp" rows="2" placeholder="อธิบายเหตุผลประกอบเฉลย..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm">${editingItem ? esc(editingItem.explanation || '') : ''}</textarea>
-                        </div>
-
-                        <button onclick="handleSaveQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2">
-                            <i class="fa-solid fa-floppy-disk"></i> ${editingItem ? 'บันทึกการแก้ไขข้อสอบ' : 'เพิ่มข้อสอบลงแบบทดสอบ'}
-                        </button>
-                    </div>
-
-                    <!-- รายการข้อสอบทั้งหมดในระบบ -->
-                    <div class="space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="font-bold text-slate-900 text-base">คลังข้อสอบปัจจุบัน (${list.length} ข้อ)</h3>
-                            <button onclick="handleResetDefaultQuiz()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-600">
-                                รีเซ็ตข้อสอบกลับเป็นค่าเริ่มต้น 5 ข้อ
-                            </button>
-                        </div>
-                        <div class="space-y-2.5">
-                            ${list.map((q, idx) => `
-                                <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                    <div class="space-y-1">
-                                        <div class="flex items-center gap-2">
-                                            <span class="px-2 py-0.5 rounded text-xs font-semibold ${q.type === 'written' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">
-                                                ${q.type === 'written' ? 'ข้อเขียน' : 'ข้อช้อย'}
-                                            </span>
-                                            <span class="text-xs text-slate-500">${esc(q.category)}</span>
-                                        </div>
-                                        <p class="font-bold text-sm text-slate-900">${idx + 1}. ${esc(q.question)}</p>
-                                    </div>
-                                    <div class="flex items-center gap-2 shrink-0">
-                                        <button onclick="editingQuizIndex=${idx}; loadDashboard();" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold">แก้ไข</button>
-                                        <button onclick="handleDeleteQuizQuestion(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">ลบ</button>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
 
         function toggleQuizFormType() {
             const type = $('q-form-type').value;
@@ -2242,22 +2069,11 @@
             }
             setQuizData(list);
             renderQuiz();
+            quizAdding = false;
             editingQuizIndex = -1;
             loadDashboard();
         }
 
-        function handleDeleteQuizQuestion(idx) {
-            const list = getQuizData();
-            if (list.length <= 1) {
-                showToast('ต้องมีข้อสอบอย่างน้อย 1 ข้อในระบบ', '⚠️');
-                return;
-            }
-            list.splice(idx, 1);
-            setQuizData(list);
-            renderQuiz();
-            loadDashboard();
-            showToast('ลบข้อสอบเรียบร้อยแล้ว', '🗑️');
-        }
 
         function handleResetDefaultQuiz() {
             setQuizData(DEFAULT_QUIZ_DATA);
@@ -2294,10 +2110,12 @@
                 $('dash-title').textContent = 'จัดการเนื้อหาบทเรียน (สำหรับอาจารย์)';
                 $('dash-subtitle').textContent = 'เพิ่มหัวข้อเนื้อหาเสริมหรือแก้ไขเนื้อหาในแต่ละหน้าบทเรียน';
                 box.innerHTML = renderTeacherLessonEditor();
+                lessonDirty = false;
             } else if (currentTeacherTab === 'quiz') {
                 $('dash-title').textContent = 'จัดการข้อสอบ (ข้อช้อย & ข้อเขียน)';
-                $('dash-subtitle').textContent = 'เพิ่ม แก้ไข หรือลบข้อสอบทั้งแบบปรนัยและอัตนัย';
+                $('dash-subtitle').textContent = 'เพิ่ม แก้ไข จัดลำดับ ทำสำเนา หรือนำเข้าข้อสอบหลายข้อพร้อมกัน';
                 box.innerHTML = renderTeacherQuizEditor();
+                if (pendingScroll) { const t = $(pendingScroll); pendingScroll = null; if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
             } else {
                 $('dash-title').textContent = 'แดชบอร์ดอาจารย์: ผลแบบทดสอบของนักศึกษา';
                 $('dash-subtitle').textContent = 'ติดตามความคืบหน้าและคะแนนแบบทดสอบของนักศึกษาทั้งหมด';
@@ -2346,6 +2164,225 @@
             authInit();
         };
     
+
+        // ===== ซิงก์เนื้อหา/ข้อสอบขึ้น Google Sheet (นักศึกษาเห็นสิ่งที่อาจารย์แก้) =====
+        let lessonDirty = false, lessonSrcMode = false, editingBlockId = null, quizAdding = false, pendingScroll = null;
+        function setSync(st) {
+            const el = $('sync-status'); if (!el) return;
+            const m = { saving: ['กำลังบันทึก...', 'text-slate-500'], ok: ['☁️ บันทึกและเผยแพร่ให้นักศึกษาแล้ว', 'text-emerald-700'], fail: ['⚠️ ส่งขึ้นเซิร์ฟเวอร์ไม่สำเร็จ (เก็บไว้ในเครื่องนี้ก่อน)', 'text-rose-600'] }[st];
+            el.textContent = m[0]; el.className = 'text-xs font-medium ' + m[1];
+        }
+        async function pushContent(key, value) {
+            if (!currentUser || currentUser.role !== 'teacher') return;
+            setSync('saving');
+            const r = await api('save_content', { token: getToken(), key, value });
+            setSync(r.ok ? 'ok' : 'fail');
+            if (!r.ok) showToast(r.msg || 'ส่งขึ้นเซิร์ฟเวอร์ไม่สำเร็จ', '⚠️');
+        }
+        async function pullContent() {
+            const r = await api('get_content', { token: getToken() });
+            if (!r.ok) return;
+            const it = r.items || {}, teacher = currentUser && currentUser.role === 'teacher';
+            const K = [QUIZ_STORAGE_KEY, CUSTOM_BLOCKS_KEY, LESSON_OVERRIDES_KEY];
+            const sig = () => K.map(k => { try { return localStorage.getItem(k); } catch (e) { return ''; } }).join('|');
+            const before = sig();
+            const ls = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+            const local = getLessonOverrides(), ov = {};
+            Object.keys(LESSON_PAGES).forEach(p => {
+                if (it['ov:' + p]) ov[p] = it['ov:' + p];
+                else if (teacher && local[p]) { ov[p] = local[p]; pushContent('ov:' + p, local[p]); } // ย้ายข้อมูลเดิมในเครื่องขึ้นเซิร์ฟเวอร์ครั้งแรก
+            });
+            ls(LESSON_OVERRIDES_KEY, JSON.stringify(ov));
+            [['quiz', QUIZ_STORAGE_KEY], ['blocks', CUSTOM_BLOCKS_KEY]].forEach(([key, lk]) => {
+                if (it[key]) ls(lk, it[key]);
+                else if (teacher) { const v = localStorage.getItem(lk); if (v) pushContent(key, v); }
+                else ls(lk, null);
+            });
+            if (sig() !== before) { renderQuiz(); applyAllLessonCustomizations(); }
+            if (!$('page-dashboard').classList.contains('hidden')) loadDashboard();
+        }
+        // กรองสคริปต์อันตรายออกจาก HTML ที่อาจารย์แก้ ก่อนบันทึกและก่อนแสดงให้นักศึกษา
+        function cleanHtml(html) {
+            const root = new DOMParser().parseFromString('<div id="r">' + html + '</div>', 'text/html').getElementById('r');
+            root.querySelectorAll('script,iframe,object,embed,link,meta,style,form').forEach(n => n.remove());
+            root.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => {
+                const v = a.value.replace(/\s/g, '').toLowerCase();
+                if (/^on/i.test(a.name) || (/^(href|src|xlink:href|action|formaction)$/i.test(a.name) && /^(javascript|data|vbscript):/.test(v))) n.removeAttribute(a.name);
+            }));
+            root.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+            return root.innerHTML;
+        }
+
+        // ===== จัดการเนื้อหาบทเรียน (แก้แบบเห็นผลจริง ไม่ต้องเขียน HTML) =====
+        const TB = [['h3', 'H', 'หัวข้อ'], ['bold', 'B', 'ตัวหนา'], ['italic', 'I', 'ตัวเอียง'], ['insertUnorderedList', '•', 'รายการ'], ['insertOrderedList', '1.', 'ลำดับเลข'], ['link', '🔗', 'ลิงก์'], ['removeFormat', 'Tx', 'ล้างรูปแบบ'], ['undo', '↶', 'ย้อนกลับ'], ['redo', '↷', 'ทำซ้ำ']];
+        function lessonCmd(c) {
+            $('lesson-wysiwyg').focus(); lessonDirty = true;
+            if (c === 'link') { const u = prompt('ใส่ลิงก์ (ขึ้นต้นด้วย https://)'); if (u) document.execCommand('createLink', false, u); }
+            else if (c === 'h3') document.execCommand('formatBlock', false, (document.queryCommandValue('formatBlock') || '').toLowerCase() === 'h3' ? 'div' : 'h3');
+            else document.execCommand(c, false, null);
+        }
+        function pickLessonPage(k) {
+            if (lessonDirty && !confirm('มีการแก้ไขที่ยังไม่ได้บันทึก ต้องการทิ้งการแก้ไขนี้หรือไม่?')) return;
+            lessonDirty = false; selectedLessonPage = k; editingBlockId = null; loadDashboard();
+        }
+        function toggleLessonSrc() {
+            const ed = $('lesson-wysiwyg'), src = $('lesson-src');
+            lessonSrcMode = !lessonSrcMode;
+            if (lessonSrcMode) src.value = ed.innerHTML; else ed.innerHTML = cleanHtml(src.value);
+            ed.classList.toggle('hidden', lessonSrcMode); src.classList.toggle('hidden', !lessonSrcMode); $('wysi-toolbar').classList.toggle('hidden', lessonSrcMode);
+            $('src-btn').textContent = lessonSrcMode ? 'กลับโหมดแก้แบบเห็นผล' : 'แก้เป็นโค้ด HTML';
+        }
+        function saveLessonFromEditor() {
+            const html = cleanHtml(lessonSrcMode ? $('lesson-src').value : $('lesson-wysiwyg').innerHTML).trim();
+            if (!html) return showToast('เนื้อหาว่างเปล่า บันทึกไม่ได้', '⚠️');
+            lessonDirty = false; saveLessonOverride(selectedLessonPage, html);
+        }
+        function editBlock(id) { editingBlockId = id; pendingScroll = 'block-form-card'; loadDashboard(); }
+        function renderTeacherLessonEditor() {
+            lessonSrcMode = false;
+            const pg = selectedLessonPage, blocks = getCustomBlocks(), edit = blocks.find(b => b.id === editingBlockId);
+            const el = $('lesson-body-' + pg), html = el ? el.innerHTML.trim() : '';
+            const inp = 'w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm';
+            const chips = Object.entries(LESSON_PAGES).map(([k, v]) => `<button onclick="pickLessonPage('${k}')" class="shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium ${k === pg ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${v}</button>`).join('');
+            const tb = TB.map(([c, l, t]) => `<button type="button" title="${t}" aria-label="${t}" onpointerdown="event.preventDefault()" onclick="lessonCmd('${c}')" class="shrink-0 min-w-[2.5rem] h-10 px-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-sm font-semibold text-slate-700">${l}</button>`).join('');
+            const opts = Object.entries(LESSON_PAGES).map(([k, v]) => `<option value="${k}" ${k === (edit ? edit.page : pg) ? 'selected' : ''}>${v}</option>`).join('');
+            return `<div class="space-y-5">
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${chips}</div>
+                <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-900 text-base sm:text-lg"><i class="fa-solid fa-pen-to-square text-amber-600"></i> แก้ไขเนื้อหาหลัก: ${LESSON_PAGES[pg]}</h3>
+                        <button id="src-btn" onclick="toggleLessonSrc()" class="text-xs px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-600">แก้เป็นโค้ด HTML</button>
+                    </div>
+                    <p class="text-xs text-slate-500">พิมพ์แก้ในกรอบด้านล่างได้เลย เห็นหน้าตาเหมือนที่นักศึกษาเห็น เลือกข้อความแล้วกดปุ่มจัดรูปแบบ</p>
+                    <div id="wysi-toolbar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${tb}</div>
+                    <div id="lesson-wysiwyg" contenteditable="true" oninput="lessonDirty=true" class="rich wysi-edit p-3 sm:p-4 rounded-xl border border-slate-300 bg-white space-y-3">${html}</div>
+                    <textarea id="lesson-src" rows="12" class="hidden w-full p-3 rounded-xl border border-slate-300 bg-white text-xs font-mono"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="saveLessonFromEditor()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold"><i class="fa-solid fa-cloud-arrow-up"></i> บันทึกและเผยแพร่</button>
+                        <button onclick="navigateTo('${pg}')" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium">ดูหน้านี้</button>
+                        <button onclick="if(confirm('คืนค่าเนื้อหาต้นฉบับของหน้านี้?')){lessonDirty=false;resetLessonOverride(selectedLessonPage);}" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium">คืนค่าต้นฉบับ</button>
+                    </div>
+                </div>
+                <div id="block-form-card" class="scroll-mt-28 p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg"><i class="fa-solid fa-circle-plus text-blue-600"></i> ${edit ? 'แก้ไขหัวข้อเสริม' : 'เพิ่มหัวข้อเนื้อหาเสริม'}</h3>
+                    <select id="new-block-page" class="${inp}">${opts}</select>
+                    <input id="new-block-title" type="text" placeholder="หัวข้อเรื่อง" value="${edit ? esc(edit.title) : ''}" class="${inp}">
+                    <textarea id="new-block-content" rows="4" placeholder="รายละเอียดเนื้อหา (ขึ้นบรรทัดใหม่ได้)" class="${inp}">${edit ? esc(edit.content) : ''}</textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="handleCreateBlock()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">${edit ? 'บันทึกการแก้ไข' : 'เพิ่มหัวข้อ'}</button>
+                        ${edit ? `<button onclick="editingBlockId=null;loadDashboard();" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm">ยกเลิก</button>` : ''}
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">หัวข้อเสริมที่เพิ่มไว้ (${blocks.length})</h3>
+                    ${blocks.length ? blocks.map(b => `<div class="p-3.5 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1"><span class="text-xs font-semibold text-blue-600">${LESSON_PAGES[b.page] || b.page}</span><p class="font-bold text-sm text-slate-900 break-words">${esc(b.title)}</p></div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button onclick="navigateTo('${b.page}')" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium">ดู</button>
+                            <button onclick="editBlock('${b.id}')" class="px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold">แก้ไข</button>
+                            <button onclick="if(confirm('ลบหัวข้อนี้?'))deleteCustomBlock('${b.id}')" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">ลบ</button>
+                        </div></div>`).join('') : '<p class="text-sm text-slate-500">ยังไม่มีหัวข้อเสริม</p>'}
+                </div></div>`;
+        }
+        function handleCreateBlock() {
+            const page = $('new-block-page').value, title = $('new-block-title').value.trim(), content = $('new-block-content').value.trim();
+            if (!title || !content) return showToast('กรุณากรอกหัวข้อและรายละเอียดให้ครบ', '⚠️');
+            if (editingBlockId) {
+                const arr = getCustomBlocks(), b = arr.find(x => x.id === editingBlockId);
+                if (b) { Object.assign(b, { page, title, content }); setCustomBlocks(arr); applyAllLessonCustomizations(); showToast('บันทึกการแก้ไขหัวข้อแล้ว', '✅'); }
+                editingBlockId = null;
+            } else addCustomBlock(page, title, content);
+            loadDashboard();
+        }
+
+        // ===== จัดการข้อสอบ =====
+        function editQuiz(i) { editingQuizIndex = i; quizAdding = false; pendingScroll = 'quiz-form-card'; loadDashboard(); }
+        function addQuiz() { editingQuizIndex = -1; quizAdding = true; pendingScroll = 'quiz-form-card'; loadDashboard(); }
+        function cancelQuizForm() { editingQuizIndex = -1; quizAdding = false; loadDashboard(); }
+        function moveQuiz(i, d) {
+            const l = getQuizData(), j = i + d; if (j < 0 || j >= l.length) return;
+            [l[i], l[j]] = [l[j], l[i]]; setQuizData(l); renderQuiz(); loadDashboard();
+        }
+        function dupQuiz(i) {
+            const l = getQuizData(), c = JSON.parse(JSON.stringify(l[i])); c.id = 'q_' + Date.now();
+            l.splice(i + 1, 0, c); setQuizData(l); renderQuiz(); loadDashboard(); showToast('ทำสำเนาข้อสอบแล้ว แก้ไขต่อได้เลย', '📄');
+        }
+        function handleDeleteQuizQuestion(idx) {
+            const l = getQuizData();
+            if (l.length <= 1) return showToast('ต้องมีข้อสอบอย่างน้อย 1 ข้อในระบบ', '⚠️');
+            if (!confirm('ลบข้อสอบข้อที่ ' + (idx + 1) + ' ?')) return;
+            l.splice(idx, 1); setQuizData(l); renderQuiz(); loadDashboard(); showToast('ลบข้อสอบเรียบร้อยแล้ว', '🗑️');
+        }
+        // นำเข้าข้อสอบปรนัยหลายข้อจากข้อความที่วาง (เว้นบรรทัดว่างระหว่างข้อ)
+        function importQuiz() {
+            const raw = $('quiz-import-text').value.trim();
+            if (!raw) return showToast('กรุณาวางข้อความข้อสอบก่อน', '⚠️');
+            const TH = 'กขคง', out = [], bad = [];
+            raw.split(/\n\s*\n/).forEach((blk, bi) => {
+                const lines = blk.split('\n').map(x => x.trim()).filter(Boolean);
+                const q = (lines.shift() || '').replace(/^\d+[.)]\s*/, ''), opts = [];
+                let correct = -1, exp = '';
+                lines.forEach(ln => {
+                    let m;
+                    if ((m = ln.match(/^([กขคงA-Da-d])[.)]\s*(.+)$/))) opts.push(m[2]);
+                    else if ((m = ln.match(/^(เฉลย|ตอบ|answer)\s*[:：]\s*(.+)$/i))) { const c = m[2].trim().charAt(0); correct = TH.indexOf(c) >= 0 ? TH.indexOf(c) : 'ABCD'.indexOf(c.toUpperCase()); }
+                    else if ((m = ln.match(/^(อธิบาย|คำอธิบาย|เหตุผล)\s*[:：]\s*(.+)$/))) exp = m[2];
+                });
+                if (q && opts.length === 4 && correct >= 0) out.push({ id: 'q_' + Date.now() + '_' + bi, type: 'mcq', category: 'ทั่วไป', question: q, options: opts, correct, explanation: exp });
+                else bad.push(bi + 1);
+            });
+            if (out.length) { setQuizData(getQuizData().concat(out)); renderQuiz(); }
+            showToast(`นำเข้า ${out.length} ข้อ` + (bad.length ? ` (ข้ามข้อที่ ${bad.join(', ')} เพราะรูปแบบไม่ครบ)` : ''), out.length ? '✅' : '⚠️');
+            if (out.length) loadDashboard();
+        }
+        function renderTeacherQuizEditor() {
+            const list = getQuizData(), item = editingQuizIndex >= 0 ? list[editingQuizIndex] : null;
+            const open = !!item || quizAdding, qType = item ? item.type : 'mcq';
+            const inp = 'w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm';
+            const form = !open ? '' : `<div id="quiz-form-card" class="scroll-mt-28 p-4 sm:p-6 rounded-2xl bg-slate-50 border-2 border-blue-300 space-y-3">
+                <div class="flex items-center justify-between gap-2"><h3 class="font-bold text-slate-900 text-base sm:text-lg">${item ? 'แก้ไขข้อที่ ' + (editingQuizIndex + 1) : 'เพิ่มข้อสอบใหม่'}</h3><button onclick="cancelQuizForm()" class="text-sm text-slate-500 px-2 py-1">ปิด ✕</button></div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <select id="q-form-type" onchange="toggleQuizFormType()" class="${inp} font-medium"><option value="mcq" ${qType === 'mcq' ? 'selected' : ''}>ข้อช้อย (ปรนัย 4 ตัวเลือก)</option><option value="written" ${qType === 'written' ? 'selected' : ''}>ข้อเขียน (อัตนัย)</option></select>
+                    <input id="q-form-cat" type="text" placeholder="หมวดหมู่" value="${item ? esc(item.category) : 'มิติกฎหมายดิจิทัล'}" class="${inp}">
+                </div>
+                <textarea id="q-form-question" rows="2" placeholder="พิมพ์โจทย์คำถาม..." class="${inp}">${item ? esc(item.question) : ''}</textarea>
+                <div id="q-form-mcq-box" class="${qType === 'written' ? 'hidden' : ''} space-y-2">
+                    <p class="text-xs font-semibold text-slate-600">ตัวเลือก (แตะวงกลมหน้าข้อที่ถูกต้อง)</p>
+                    ${[0, 1, 2, 3].map(i => `<div class="flex items-center gap-2"><input type="radio" name="q-form-correct" value="${i}" ${(item && item.correct === i) || (!item && i === 0) ? 'checked' : ''}><span class="w-5 text-sm font-semibold text-slate-500">${'กขคง'[i]}</span><input id="q-form-opt-${i}" type="text" placeholder="ตัวเลือกที่ ${i + 1}" value="${item && item.options ? esc(item.options[i] || '') : ''}" class="${inp}"></div>`).join('')}
+                </div>
+                <div id="q-form-written-box" class="${qType === 'written' ? '' : 'hidden'} space-y-2">
+                    <input id="q-form-keywords" type="text" placeholder="คำสำคัญตรวจอัตโนมัติ คั่นด้วย , เช่น มนุษย์, มาตรา 4" value="${item && item.keywords ? esc(item.keywords.join(', ')) : ''}" class="${inp}">
+                    <textarea id="q-form-sample" rows="2" placeholder="แนวคำตอบเฉลย" class="${inp}">${item && item.sampleAnswer ? esc(item.sampleAnswer) : ''}</textarea>
+                </div>
+                <textarea id="q-form-exp" rows="2" placeholder="คำอธิบายเฉลย (ไม่บังคับ)" class="${inp}">${item ? esc(item.explanation || '') : ''}</textarea>
+                <button onclick="handleSaveQuizQuestion()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"><i class="fa-solid fa-cloud-arrow-up"></i> ${item ? 'บันทึกการแก้ไข' : 'เพิ่มข้อสอบ'}</button>
+            </div>`;
+            const rows = list.map((q, i) => `<div class="p-3.5 rounded-2xl border ${i === editingQuizIndex ? 'border-blue-400 bg-blue-50/40' : 'border-slate-200 bg-white'} space-y-2.5">
+                <div class="flex items-start gap-2"><span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-700 text-sm font-bold flex items-center justify-center">${i + 1}</span>
+                    <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2 mb-0.5"><span class="px-2 py-0.5 rounded text-xs font-semibold ${q.type === 'written' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">${q.type === 'written' ? 'ข้อเขียน' : 'ข้อช้อย'}</span><span class="text-xs text-slate-500">${esc(q.category)}</span></div>
+                    <p class="text-sm font-semibold text-slate-900 break-words">${esc(q.question)}</p></div></div>
+                <div class="flex flex-wrap gap-1.5 justify-end">
+                    <button onclick="moveQuiz(${i},-1)" ${i === 0 ? 'disabled' : ''} aria-label="เลื่อนขึ้น" class="w-10 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-sm">▲</button>
+                    <button onclick="moveQuiz(${i},1)" ${i === list.length - 1 ? 'disabled' : ''} aria-label="เลื่อนลง" class="w-10 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-sm">▼</button>
+                    <button onclick="editQuiz(${i})" class="px-3 h-9 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold">แก้ไข</button>
+                    <button onclick="dupQuiz(${i})" class="px-3 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">ทำสำเนา</button>
+                    <button onclick="handleDeleteQuizQuestion(${i})" class="px-3 h-9 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">ลบ</button>
+                </div></div>`).join('');
+            return `<div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-900 text-base">คลังข้อสอบ (${list.length} ข้อ)</h3>
+                    <div class="flex flex-wrap gap-2"><button onclick="addQuiz()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"><i class="fa-solid fa-plus"></i> เพิ่มข้อสอบ</button>
+                    <button onclick="if(confirm('รีเซ็ตข้อสอบทั้งหมดกลับเป็นค่าเริ่มต้น 5 ข้อ?'))handleResetDefaultQuiz()" class="px-3 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-600 text-xs">รีเซ็ตเป็นค่าเริ่มต้น</button></div>
+                </div>
+                ${form}
+                <div class="space-y-2.5">${rows}</div>
+                <details class="rounded-2xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer text-sm font-semibold text-slate-800">นำเข้าข้อสอบหลายข้อพร้อมกัน (วางจาก Word / Docs)</summary>
+                    <div class="mt-3 space-y-2"><p class="text-xs text-slate-500 whitespace-pre-line">รูปแบบ (เว้นบรรทัดว่างระหว่างข้อ รองรับข้อช้อย 4 ตัวเลือก):\n1. โจทย์คำถาม\nก. ตัวเลือก\nข. ตัวเลือก\nค. ตัวเลือก\nง. ตัวเลือก\nเฉลย: ข\nอธิบาย: เหตุผล (ไม่บังคับ)</p>
+                    <textarea id="quiz-import-text" rows="8" class="${inp}"></textarea>
+                    <button onclick="importQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">นำเข้าข้อสอบ</button></div></details>
+            </div>`;
+        }
+
         // ===== ปรับมุมมองมือถือ =====
         // ซ่อนหัวเว็บเมื่อเลื่อนลง / แสดงเมื่อเลื่อนขึ้น (เฉพาะจอเล็ก)
         (function headerAutoHide() {
