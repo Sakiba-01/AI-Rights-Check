@@ -171,6 +171,51 @@
             .fade-in { animation: none; }
             html, body { scroll-behavior: auto; }
         }
+
+        /* =========================================================
+           ปรับมุมมองมือถือ (Mobile UX)
+           ========================================================= */
+        /* ซ่อนหัวเว็บเมื่อเลื่อนลง แสดงเมื่อเลื่อนขึ้น เพื่อให้มีพื้นที่อ่านมากขึ้น */
+        @media (max-width: 1023px) {
+            header.site-header { transition: transform .25s ease; will-change: transform; }
+            header.site-header.header-hidden { transform: translateY(-100%); }
+        }
+        @media (max-width: 639px) {
+            /* ป้องกัน iOS ซูมหน้าจออัตโนมัติเมื่อแตะช่องกรอก (ต้องไม่ต่ำกว่า 16px) */
+            input:not([type="radio"]):not([type="checkbox"]), select, textarea { font-size: 16px !important; }
+            textarea { line-height: 1.6; }
+
+            #mobile-page-badge { display: none !important; }
+            #dash-label { display: none; }
+
+            /* แถบเปลี่ยนหน้าติดขอบล่าง กดด้วยนิ้วโป้งได้สะดวก */
+            body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+            body:has(#pager.hidden) { padding-bottom: 0; }
+            #pager {
+                position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+                margin: 0 !important; gap: .5rem;
+                flex-wrap: nowrap !important;
+                padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom, 0px)) !important;
+                background: rgba(255, 255, 255, .96);
+                -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+                border-top: 1px solid #e2e8f0 !important;
+                box-shadow: 0 -4px 16px rgba(15, 23, 42, .08);
+            }
+            #pager button { flex: none !important; padding: .7rem .95rem !important; }
+            #footer-page-indicator {
+                order: 0 !important; width: auto !important; flex: 1 1 0; min-width: 0;
+                font-size: .72rem !important; line-height: 1.3;
+            }
+            html.dark #pager { background: rgba(15, 23, 42, .96); border-color: #1e293b !important; box-shadow: 0 -4px 16px rgba(0, 0, 0, .35); }
+
+            /* การแจ้งเตือนลอยเหนือแถบล่าง กว้างเต็มจอ */
+            #toast-notification { left: .75rem !important; right: .75rem !important; bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
+
+            /* แท็บจัดการของอาจารย์: เลื่อนแนวนอนแถวเดียว */
+            #teacher-tabs { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-left: -.25rem; margin-right: -.25rem; padding-left: .25rem; padding-right: .25rem; }
+            #teacher-tabs::-webkit-scrollbar { display: none; }
+            #teacher-tabs .ttab-btn { flex: none; white-space: nowrap; min-height: 44px; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col">
@@ -548,9 +593,6 @@
                         <button onclick="openLessonManager('law')" class="teacher-only hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm border border-amber-300 items-center gap-1.5">
                             <i class="fa-solid fa-pen-to-square"></i> แก้ไข / เพิ่มเนื้อหาหน้านี้
                         </button>
-                        <a href="https://www.ipthailand.go.th/th/dip-law-2/item/copyright_act2_th.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium text-sm border border-blue-200 transition-colors justify-center btn-touch">
-                            <i class="fa-solid fa-file-lines"></i> อ่าน พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 (กรมทรัพย์สินทางปัญญา)
-                        </a>
                     </div>
                 </div>
 
@@ -1540,7 +1582,6 @@
             {
                 id: 'q1',
                 type: 'mcq',
-                lessonTitle: 'บทที่ 1 เรื่อง กฎหมายลิขสิทธิ์และผู้สร้างสรรค์ (Human Authorship)',
                 category: 'มิติกฎหมายดิจิทัล',
                 question: 'ตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 ใครคือผู้ที่มีสิทธิ์เป็น "ผู้สร้างสรรค์" และได้รับความคุ้มครองลิขสิทธิ์?',
                 options: [
@@ -1555,7 +1596,6 @@
             {
                 id: 'q2',
                 type: 'mcq',
-                lessonTitle: 'บทที่ 1 เรื่อง เงื่อนไขการใช้งานเชิงพาณิชย์ของแพลตฟอร์ม AI',
                 category: 'มิติกฎหมายและเงื่อนไขแพลตฟอร์ม',
                 question: 'ข้อใดกล่าวถูกต้องเกี่ยวกับผลงานที่สร้างจาก AI 100% (พิมพ์แค่คำสั่ง Prompt สั้นๆ แล้วนำไปใช้ทันที)?',
                 options: [
@@ -1570,7 +1610,6 @@
             {
                 id: 'q3',
                 type: 'mcq',
-                lessonTitle: 'บทที่ 2 เรื่อง จริยธรรมดิจิทัลและการเลียนแบบสไตล์ศิลปิน',
                 category: 'มิติจริยธรรมดิจิทัล',
                 question: 'การพิมพ์ชื่อศิลปินที่ยังมีชีวิตอยู่ลงในคำสั่ง Prompt เพื่อเลียนแบบลายเส้นเฉพาะตัวมาทำสินค้าขาย ส่งผลกระทบด้านจริยธรรมอย่างไร?',
                 options: [
@@ -1585,7 +1624,6 @@
             {
                 id: 'q4',
                 type: 'mcq',
-                lessonTitle: 'บทที่ 3 เรื่อง ความปลอดภัยดิจิทัลและการป้องกันข้อมูลรั่วไหล',
                 category: 'มิติความปลอดภัยดิจิทัล',
                 question: 'หากพนักงานบริษัทต้องการใช้ AI ช่วยสรุปรายงานการประชุมที่มีความลับทางธุรกิจและรายชื่อลูกค้า ควรปฏิบัติอย่างไรเพื่อความปลอดภัย?',
                 options: [
@@ -1600,7 +1638,6 @@
             {
                 id: 'q5',
                 type: 'mcq',
-                lessonTitle: 'บทที่ 4 เรื่อง กรณีศึกษาและการประยุกต์ใช้งานดัดแปลง (มาตรา 11)',
                 category: 'คำถามจากสถานการณ์จำลอง',
                 question: '[สถานการณ์] "เมย์" ใช้ AI สร้างภาพตัวละคร 1 ภาพ แล้วนำมาวาดทับ ปรับแก้รายละเอียด ลงสีใหม่ และจัดองค์ประกอบฉากหลังเพิ่มเติมด้วยตนเองจนสวยงาม เมย์จะได้รับความคุ้มครองทางลิขสิทธิ์อย่างไร?',
                 options: [
@@ -1669,7 +1706,6 @@
                     <div id="q-card-${qIndex}" class="p-4 sm:p-6 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-4">
                         <div class="space-y-1.5">
                             <div class="flex flex-wrap items-center gap-2">
-                                ${item.lessonTitle ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold"><i class="fa-solid fa-book-open text-[11px]"></i> ${esc(item.lessonTitle)}</span>` : ''}
                                 <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-semibold">${esc(item.category || 'ทั่วไป')}</span>
                                 <span class="inline-block px-2.5 py-0.5 rounded-md ${badgeClass} text-xs font-semibold">${badgeText}</span>
                             </div>
@@ -1920,8 +1956,10 @@
             });
             applyAllLessonCustomizations();
             if (!currentUser) return;
-            $('user-chip').innerHTML = '<i class="fa-solid ' + (isTeacher ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i> ' + ROLE_TH[currentUser.role];
-            $('user-chip').title = currentUser.email;
+            $('user-chip').innerHTML = '<i class="fa-solid ' + (isTeacher ? 'fa-chalkboard-user' : 'fa-user-graduate') + ' text-xs"></i><span class="hidden sm:inline">' + ROLE_TH[currentUser.role] + '</span>';
+            $('user-chip').title = ROLE_TH[currentUser.role] + ' · ' + currentUser.email;
+            $('user-chip').setAttribute('aria-label', ROLE_TH[currentUser.role]);
+            $('dash-btn').setAttribute('aria-label', isTeacher ? 'จัดการระบบอาจารย์' : 'ผลของฉัน');
             $('dash-label').textContent = isTeacher ? 'จัดการระบบอาจารย์' : 'ผลของฉัน';
         }
 
@@ -2070,24 +2108,6 @@
                             ${editingItem ? `<button onclick="editingQuizIndex=-1; loadDashboard();" class="text-xs text-slate-500 hover:underline">ยกเลิกการแก้ไข</button>` : ''}
                         </div>
 
-                        <!-- กำหนดบทเรียน บทที่... เรื่อง... -->
-                        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <label class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-book-open text-amber-600"></i> กำหนดบทเรียนสำหรับข้อสอบข้อนี้ (บทที่... เรื่อง...):
-                                </label>
-                                <select onchange="if(this.value) $('q-form-lesson').value = this.value" class="p-1.5 rounded-lg border border-amber-300 bg-white text-xs text-slate-700">
-                                    <option value="">-- เลือกจากหัวข้อบทเรียนแนะนำ --</option>
-                                    <option value="บทที่ 1 เรื่อง กฎหมายลิขสิทธิ์และผู้สร้างสรรค์ (Human Authorship)">บทที่ 1 เรื่อง กฎหมายลิขสิทธิ์และผู้สร้างสรรค์ (Human Authorship)</option>
-                                    <option value="บทที่ 1 เรื่อง เงื่อนไขการใช้งานเชิงพาณิชย์ของแพลตฟอร์ม AI">บทที่ 1 เรื่อง เงื่อนไขการใช้งานเชิงพาณิชย์ของแพลตฟอร์ม AI</option>
-                                    <option value="บทที่ 2 เรื่อง จริยธรรมดิจิทัลและการเลียนแบบสไตล์ศิลปิน">บทที่ 2 เรื่อง จริยธรรมดิจิทัลและการเลียนแบบสไตล์ศิลปิน</option>
-                                    <option value="บทที่ 3 เรื่อง ความปลอดภัยดิจิทัลและการป้องกันข้อมูลรั่วไหล">บทที่ 3 เรื่อง ความปลอดภัยดิจิทัลและการป้องกันข้อมูลรั่วไหล</option>
-                                    <option value="บทที่ 4 เรื่อง กรณีศึกษาและการประยุกต์ใช้งานดัดแปลง (มาตรา 11)">บทที่ 4 เรื่อง กรณีศึกษาและการประยุกต์ใช้งานดัดแปลง (มาตรา 11)</option>
-                                </select>
-                            </div>
-                            <input id="q-form-lesson" type="text" placeholder="เช่น บทที่ 1 เรื่อง กฎหมายลิขสิทธิ์และผู้สร้างสรรค์..." value="${editingItem && editingItem.lessonTitle ? esc(editingItem.lessonTitle) : ''}" class="w-full p-2.5 rounded-xl border border-amber-300 bg-white text-sm font-medium text-slate-900">
-                        </div>
-
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">รูปแบบข้อสอบ:</label>
@@ -2152,8 +2172,7 @@
                             ${list.map((q, idx) => `
                                 <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div class="space-y-1">
-                                        <div class="flex flex-wrap items-center gap-2">
-                                            ${q.lessonTitle ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-semibold"><i class="fa-solid fa-book-open text-[10px]"></i> ${esc(q.lessonTitle)}</span>` : ''}
+                                        <div class="flex items-center gap-2">
                                             <span class="px-2 py-0.5 rounded text-xs font-semibold ${q.type === 'written' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">
                                                 ${q.type === 'written' ? 'ข้อเขียน' : 'ข้อช้อย'}
                                             </span>
@@ -2181,15 +2200,10 @@
 
         function handleSaveQuizQuestion() {
             const type = $('q-form-type').value;
-            const lessonTitle = $('q-form-lesson').value.trim();
             const category = $('q-form-cat').value.trim() || 'ทั่วไป';
             const question = $('q-form-question').value.trim();
             const explanation = $('q-form-exp').value.trim();
 
-            if (!lessonTitle) {
-                showToast('กรุณาระบุบทเรียน (บทที่... เรื่อง...) ให้เรียบร้อย', '⚠️');
-                return;
-            }
             if (!question) {
                 showToast('กรุณากรอกคำถามให้เรียบร้อย', '⚠️');
                 return;
@@ -2198,7 +2212,6 @@
             let newObj = {
                 id: 'q_' + Date.now(),
                 type,
-                lessonTitle,
                 category,
                 question,
                 explanation
@@ -2332,9 +2345,35 @@
             navigateTo('home');
             authInit();
         };
-    </script>
+    
+        // ===== ปรับมุมมองมือถือ =====
+        // ซ่อนหัวเว็บเมื่อเลื่อนลง / แสดงเมื่อเลื่อนขึ้น (เฉพาะจอเล็ก)
+        (function headerAutoHide() {
+            const h = document.querySelector('header.site-header');
+            let lastY = 0, ticking = false;
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    const y = Math.max(0, window.scrollY);
+                    if (window.innerWidth < 1024) {
+                        if (y > 140 && y > lastY + 6) h.classList.add('header-hidden');
+                        else if (y < lastY - 6 || y <= 60) h.classList.remove('header-hidden');
+                    } else h.classList.remove('header-hidden');
+                    lastY = y; ticking = false;
+                });
+            }, { passive: true });
+        })();
+        // ให้แถบสถานะของเบราว์เซอร์มือถือเปลี่ยนสีตามธีม สว่าง/มืด
+        (function syncThemeColor() {
+            const meta = document.querySelector('meta[name="theme-color"]');
+            const sync = () => { if (meta) meta.content = document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff'; };
+            new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+            sync();
+        })();
+        </script>
 
-    <!-- ระบบเข้าสู่ระบบด้วยอีเมล -->
+        <!-- ระบบเข้าสู่ระบบด้วยอีเมล -->
     <div id="auth" class="hidden fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm items-start sm:items-center justify-center p-4 overflow-y-auto" style="padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:max(1rem,env(safe-area-inset-bottom))">
         <form onsubmit="authSubmit(); return false;" class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-5 sm:p-7 my-auto space-y-4" novalidate>
             <div class="flex items-center gap-3">
